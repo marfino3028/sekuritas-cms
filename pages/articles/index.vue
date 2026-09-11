@@ -9,7 +9,7 @@
       <NuxtLink
         to="/articles/create"
         class="inline-flex items-center space-x-2 px-4 py-2 text-sm font-semibold text-white rounded-lg transition-colors"
-        style="background-color: #009688;"
+        style="background-color: #14365F;"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
@@ -158,7 +158,7 @@
             <button v-for="p in visiblePages" :key="p" @click="changePage(p)"
               class="w-8 h-8 rounded text-xs font-medium transition-colors"
               :class="p === pagination.page ? 'text-white' : 'text-gray-600 hover:bg-gray-100'"
-              :style="p === pagination.page ? 'background-color: #009688;' : ''">{{ p }}</button>
+              :style="p === pagination.page ? 'background-color: #14365F;' : ''">{{ p }}</button>
             <button :disabled="pagination.page === pagination.totalPages" @click="changePage(pagination.page + 1)"
               class="p-1.5 rounded text-gray-500 hover:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>

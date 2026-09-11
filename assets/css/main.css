@@ -13,6 +13,10 @@
     @apply font-sans text-gray-900 antialiased;
   }
 
+  h1, h2, h3 {
+    @apply font-display;
+  }
+
   * {
     @apply box-border;
   }
@@ -52,11 +56,11 @@
 
   .btn-primary {
     @apply inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-white rounded-lg transition-colors disabled:opacity-60 disabled:cursor-not-allowed;
-    background-color: #A40001;
+    background-color: #14365F;
   }
 
   .btn-primary:hover:not(:disabled) {
-    background-color: #8F0001;
+    background-color: #0F2F5F;
   }
 
   .btn-secondary {

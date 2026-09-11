@@ -363,9 +363,9 @@
             <button
               @click="showApproveModal = true"
               class="w-full py-2.5 px-4 text-white font-semibold rounded-lg text-sm transition-colors flex items-center justify-center space-x-2"
-              style="background-color: #009688;"
-              @mouseover="(e) => ((e.currentTarget as HTMLElement).style.backgroundColor = '#00897b')"
-              @mouseleave="(e) => ((e.currentTarget as HTMLElement).style.backgroundColor = '#009688')"
+              style="background-color: #14365F;"
+              @mouseover="(e) => ((e.currentTarget as HTMLElement).style.backgroundColor = '#0F2F5F')"
+              @mouseleave="(e) => ((e.currentTarget as HTMLElement).style.backgroundColor = '#14365F')"
             >
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
@@ -598,9 +598,13 @@ async function fetchKyc() {
 }
 
 // InfoField inline component
+// (render function — opsi `template:` string butuh compiler runtime yang tidak ada di build Nuxt)
 const InfoField = defineComponent({
-  props: { label: String, value: String },
-  template: `<div><p class="text-xs text-gray-500 mb-1">{{ label }}</p><p class="text-sm font-medium text-gray-900">{{ value || '-' }}</p></div>`
+  props: { label: String, value: [String, Number] },
+  setup: (props) => () => h('div', [
+    h('p', { class: 'text-xs text-gray-500 mb-1' }, props.label),
+    h('p', { class: 'text-sm font-medium text-gray-900' }, props.value || props.value === 0 ? String(props.value) : '-'),
+  ])
 })
 
 onMounted(() => fetchKyc())

@@ -173,7 +173,7 @@
               @click="changePage(p)"
               class="w-8 h-8 rounded text-xs font-medium transition-colors"
               :class="p === pagination.page ? 'text-white' : 'text-gray-600 hover:bg-gray-100'"
-              :style="p === pagination.page ? 'background-color: #009688;' : ''"
+              :style="p === pagination.page ? 'background-color: #14365F;' : ''"
             >{{ p }}</button>
             <button
               :disabled="pagination.page === pagination.totalPages"
@@ -245,7 +245,7 @@ const visiblePages = computed(() => {
   return pages
 })
 
-const avatarColors = ['#009688', '#2196f3', '#9c27b0', '#f44336', '#ff9800', '#607d8b']
+const avatarColors = ['#14365F', '#198754', '#234A74', '#0F3D75', '#157347', '#4F6F97']
 function getAvatarColor(name: string) {
   return avatarColors[name.charCodeAt(0) % avatarColors.length]
 }

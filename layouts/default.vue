@@ -6,20 +6,15 @@
         'flex flex-col transition-all duration-300 ease-in-out flex-shrink-0',
         sidebarOpen ? 'w-64' : 'w-16'
       ]"
-      style="background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%)"
+      style="background: linear-gradient(180deg, #00214A 0%, #14365F 100%)"
     >
       <!-- Logo -->
       <div class="flex items-center h-16 px-4 flex-shrink-0" style="border-bottom: 1px solid rgba(255,255,255,0.07)">
         <div class="flex items-center overflow-hidden" :class="sidebarOpen ? 'space-x-3' : 'justify-center w-full'">
-          <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 bg-white">
-            <img src="/logo.png" alt="Victoria Sekuritas" class="w-6 h-6 object-contain" />
+          <img v-if="sidebarOpen" src="/logo-white.png" alt="Danapathi Asset Management" class="h-9 w-auto" />
+          <div v-else class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 bg-white">
+            <img src="/logo-mark.png" alt="Danapathi" class="w-7 h-7 object-contain" />
           </div>
-          <transition name="fade">
-            <div v-if="sidebarOpen">
-              <p class="text-white font-bold text-sm leading-none">Victoria Sekuritas</p>
-              <p class="text-xs leading-none mt-0.5" style="color: #D59997">Admin Panel</p>
-            </div>
-          </transition>
         </div>
       </div>
 
@@ -34,11 +29,11 @@
             :class="[
               sidebarOpen ? 'px-3 py-2.5 space-x-3' : 'px-2 py-2.5 justify-center',
               isActive(item.path)
-                ? 'text-teal-300'
+                ? 'text-white'
                 : 'text-slate-400 hover:text-white hover:bg-white/5'
             ]"
             :style="isActive(item.path)
-              ? 'background: rgba(164,0,1,0.12); border-left: 2px solid #A40001;'
+              ? 'background: rgba(255,255,255,0.08); border-left: 3px solid #198754;'
               : 'border-left: 2px solid transparent;'"
           >
             <component :is="item.icon" class="w-5 h-5 flex-shrink-0" />
@@ -49,7 +44,7 @@
             <div
               v-if="!sidebarOpen"
               class="absolute left-full ml-2 px-2.5 py-1.5 rounded-lg text-white text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 shadow-lg"
-              style="background: #0f172a; border: 1px solid rgba(255,255,255,0.1)"
+              style="background: #00214A; border: 1px solid rgba(255,255,255,0.1)"
             >
               {{ item.label }}
             </div>
@@ -62,14 +57,14 @@
         <div class="flex items-center" :class="sidebarOpen ? 'space-x-3' : 'justify-center'">
           <div
             class="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0"
-            style="background: linear-gradient(135deg, #A40001, #7D0001)"
+            style="background: linear-gradient(135deg, #198754, #146B40)"
           >
             {{ authStore.userInitials }}
           </div>
           <transition name="fade">
             <div v-if="sidebarOpen" class="overflow-hidden">
               <p class="text-white text-xs font-semibold truncate">{{ authStore.user?.name }}</p>
-              <p class="text-xs truncate capitalize" style="color: #64748b">{{ authStore.user?.role?.replace('_', ' ') }}</p>
+              <p class="text-xs truncate capitalize" style="color: #8AA5C6">{{ authStore.user?.role?.replace('_', ' ') }}</p>
             </div>
           </transition>
         </div>
@@ -135,7 +130,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, h } from 'vue'
 import { useRoute } from 'vue-router'
 
 const authStore = useAuthStore()
@@ -147,56 +142,56 @@ const menuItems = [
     path: '/dashboard',
     label: 'Dashboard',
     icon: {
-      template: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>`
+      render: () => h('svg', { 'fill': 'none', 'stroke': 'currentColor', 'viewBox': '0 0 24 24', innerHTML: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>` })
     }
   },
   {
     path: '/kyc',
     label: 'KYC Management',
     icon: {
-      template: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"/></svg>`
+      render: () => h('svg', { 'fill': 'none', 'stroke': 'currentColor', 'viewBox': '0 0 24 24', innerHTML: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"/>` })
     }
   },
   {
     path: '/users',
     label: 'Users',
     icon: {
-      template: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>`
+      render: () => h('svg', { 'fill': 'none', 'stroke': 'currentColor', 'viewBox': '0 0 24 24', innerHTML: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>` })
     }
   },
   {
     path: '/products',
     label: 'Products',
     icon: {
-      template: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>`
+      render: () => h('svg', { 'fill': 'none', 'stroke': 'currentColor', 'viewBox': '0 0 24 24', innerHTML: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>` })
     }
   },
   {
     path: '/articles',
     label: 'Artikel',
     icon: {
-      template: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>`
+      render: () => h('svg', { 'fill': 'none', 'stroke': 'currentColor', 'viewBox': '0 0 24 24', innerHTML: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>` })
     }
   },
   {
     path: '/events',
     label: 'Event & Promo',
     icon: {
-      template: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 010 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 010-4V7a2 2 0 00-2-2H5z"/></svg>`
+      render: () => h('svg', { 'fill': 'none', 'stroke': 'currentColor', 'viewBox': '0 0 24 24', innerHTML: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 010 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 010-4V7a2 2 0 00-2-2H5z"/>` })
     }
   },
   {
     path: '/transactions',
     label: 'Transactions',
     icon: {
-      template: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>`
+      render: () => h('svg', { 'fill': 'none', 'stroke': 'currentColor', 'viewBox': '0 0 24 24', innerHTML: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>` })
     }
   },
   {
     path: '/reports',
     label: 'Reports',
     icon: {
-      template: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>`
+      render: () => h('svg', { 'fill': 'none', 'stroke': 'currentColor', 'viewBox': '0 0 24 24', innerHTML: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>` })
     }
   }
 ]

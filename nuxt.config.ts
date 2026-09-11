@@ -8,11 +8,11 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: 'Victoria Sekuritas — CMS Admin',
+      title: 'Danapathi — CMS Admin',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: 'Victoria Sekuritas — CMS Admin Panel platform reksa dana' }
+        { name: 'description', content: 'Danapathi Asset Management — CMS Admin Panel platform reksa dana' }
       ],
       link: [
         { rel: 'icon', type: 'image/png', href: '/favicon.png' },
@@ -24,6 +24,10 @@ export default defineNuxtConfig({
   },
 
   css: ['~/assets/css/main.css'],
+  // Komponen dipakai tanpa prefix folder (<StatusBadge>, <StatsCard>, <ConfirmModal>),
+  // bukan <UiStatusBadge> — tanpa ini semua badge & kartu statistik tidak tampil.
+  components: [{ path: '~/components', pathPrefix: false }],
+
   modules: ['@pinia/nuxt', '@nuxtjs/tailwindcss'],
 
   runtimeConfig: {

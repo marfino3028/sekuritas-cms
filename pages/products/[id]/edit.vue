@@ -49,11 +49,11 @@
                 class="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"
               >
                 <option value="">Pilih jenis...</option>
-                <option value="saham">Reksa Dana Saham</option>
-                <option value="pendapatan_tetap">Reksa Dana Pendapatan Tetap</option>
-                <option value="campuran">Reksa Dana Campuran</option>
-                <option value="pasar_uang">Reksa Dana Pasar Uang</option>
-                <option value="index">Reksa Dana Indeks</option>
+                <option value="money_market">Reksa Dana Pasar Uang</option>
+                <option value="fixed_income">Reksa Dana Pendapatan Tetap</option>
+                <option value="sharia">Reksa Dana Syariah</option>
+                <option value="balanced">Reksa Dana Campuran</option>
+                <option value="equity">Reksa Dana Saham</option>
               </select>
             </div>
             <div class="sm:col-span-2">
@@ -82,12 +82,12 @@
             <div>
               <label class="block text-sm font-medium text-gray-700 mb-1.5">Manajer Investasi <span class="text-red-500">*</span></label>
               <select
-                v-model="form.investment_manager_id"
+                v-model="form.investment_manager"
                 required
                 class="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"
               >
                 <option value="">Pilih MI...</option>
-                <option v-for="mi in investmentManagers" :key="mi.id" :value="mi.id">{{ mi.name }}</option>
+                <option v-for="mi in investmentManagers" :key="mi.id" :value="mi.name">{{ mi.name }}</option>
               </select>
             </div>
             <div>
@@ -210,7 +210,7 @@
             type="submit"
             :disabled="submitting"
             class="w-full py-2.5 px-4 text-white font-semibold rounded-lg text-sm transition-colors disabled:opacity-60 flex items-center justify-center space-x-2"
-            style="background-color: #009688;"
+            style="background-color: #14365F;"
           >
             <svg v-if="!submitting" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
@@ -249,7 +249,7 @@ const successMessage = ref('')
 const form = reactive({
   fund_code: '',
   name: '',
-  investment_manager_id: '' as number | string,
+  investment_manager: 'PT Danapathi Asset Management',
   custodian_bank: '',
   fund_type: '',
   risk_level: 3,
@@ -262,14 +262,7 @@ const form = reactive({
 })
 
 const investmentManagers = ref([
-  { id: 1, name: 'Manulife Aset Manajemen' },
-  { id: 2, name: 'Schroder Investment Management Indonesia' },
-  { id: 3, name: 'Mandiri Investasi' },
-  { id: 4, name: 'Bahana TCW Investment Management' },
-  { id: 5, name: 'Danareksa Investment Management' },
-  { id: 6, name: 'BNI Asset Management' },
-  { id: 7, name: 'Eastspring Investments Indonesia' },
-  { id: 8, name: 'Trimegah Asset Management' }
+  { id: 1, name: 'PT Danapathi Asset Management' }
 ])
 
 async function fetchProduct() {
@@ -282,7 +275,7 @@ async function fetchProduct() {
     Object.assign(form, {
       fund_code: p.fund_code,
       name: p.name,
-      investment_manager_id: p.investment_manager_id,
+      investment_manager: p.investment_manager,
       custodian_bank: p.custodian_bank,
       fund_type: p.fund_type,
       risk_level: p.risk_level ?? 3,
@@ -294,20 +287,7 @@ async function fetchProduct() {
       is_syariah: p.is_syariah
     })
   } catch {
-    Object.assign(form, {
-      fund_code: 'MLDNS',
-      name: 'Manulife Dana Saham',
-      investment_manager_id: 1,
-      custodian_bank: 'Bank Mandiri',
-      fund_type: 'saham',
-      risk_level: 5,
-      nav_per_unit: 8750,
-      min_subscription: 10000,
-      management_fee: 1.5,
-      description: 'Reksa dana saham yang dikelola secara aktif dengan tujuan pertumbuhan modal jangka panjang.',
-      is_active: true,
-      is_syariah: false
-    })
+    alert('Gagal memuat data produk.')
   } finally {
     loadingData.value = false
   }

@@ -9,7 +9,7 @@
       <NuxtLink
         to="/products/create"
         class="inline-flex items-center space-x-2 px-4 py-2 text-sm font-semibold text-white rounded-lg transition-colors"
-        style="background-color: #009688;"
+        style="background-color: #14365F;"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
@@ -183,7 +183,7 @@
             <button v-for="p in visiblePages" :key="p" @click="changePage(p)"
               class="w-8 h-8 rounded text-xs font-medium transition-colors"
               :class="p === pagination.page ? 'text-white' : 'text-gray-600 hover:bg-gray-100'"
-              :style="p === pagination.page ? 'background-color: #009688;' : ''">{{ p }}</button>
+              :style="p === pagination.page ? 'background-color: #14365F;' : ''">{{ p }}</button>
             <button :disabled="pagination.page === pagination.totalPages" @click="changePage(pagination.page + 1)"
               class="p-1.5 rounded text-gray-500 hover:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
@@ -336,14 +336,8 @@ async function fetchProducts() {
       pagination.value.totalPages = data.meta?.last_page ?? data.last_page ?? 1
     }
   } catch {
-    products.value = [
-      { id: 1, fund_code: 'MLDNS', name: 'Manulife Dana Saham', investment_manager: 'Manulife Aset Manajemen', fund_type: 'saham', nav_per_unit: 8750, performance_1yr: 12.5, aum: 5_200_000_000_000, is_active: true, is_syariah: false },
-      { id: 2, fund_code: 'SPTR9', name: 'Schroder 90 Plus Equity', investment_manager: 'Schroder Investment Management', fund_type: 'saham', nav_per_unit: 3215, performance_1yr: 8.2, aum: 2_800_000_000_000, is_active: true, is_syariah: false },
-      { id: 3, fund_code: 'MPUMU', name: 'Mandiri Pasar Uang', investment_manager: 'Mandiri Investasi', fund_type: 'pasar_uang', nav_per_unit: 1025, performance_1yr: 4.8, aum: 8_500_000_000_000, is_active: true, is_syariah: false },
-      { id: 4, fund_code: 'BPTSY', name: 'Bahana MES Pendapatan Tetap Syariah', investment_manager: 'Bahana TCW', fund_type: 'pendapatan_tetap', nav_per_unit: 2148, performance_1yr: 6.1, aum: 1_200_000_000_000, is_active: true, is_syariah: true },
-      { id: 5, fund_code: 'PRIND', name: 'Prospera Indonesia Balanced', investment_manager: 'Prospera Asset Mgmt', fund_type: 'campuran', nav_per_unit: 1890, performance_1yr: -2.3, aum: 950_000_000_000, is_active: false, is_syariah: false }
-    ]
-    pagination.value.total = 5
+    products.value = []
+    pagination.value.total = 0
     pagination.value.totalPages = 1
   } finally {
     loading.value = false

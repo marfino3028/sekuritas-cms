@@ -124,7 +124,7 @@
         <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
           <div class="flex items-center justify-between mb-4">
             <h4 class="font-semibold text-gray-900">Ringkasan Transaksi</h4>
-            <NuxtLink :to="`/transactions?user=${user.id}`" class="text-xs font-medium" style="color: #009688;">
+            <NuxtLink :to="`/transactions?user=${user.id}`" class="text-xs font-medium" style="color: #14365F;">
               Lihat semua transaksi
             </NuxtLink>
           </div>
@@ -175,7 +175,7 @@
               v-if="user.kyc_id"
               :to="`/kyc/${user.kyc_id}`"
               class="w-full py-2.5 px-4 font-semibold rounded-lg text-sm transition-colors flex items-center justify-center space-x-2 text-white"
-              style="background-color: #009688;"
+              style="background-color: #14365F;"
             >
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0" />
@@ -233,7 +233,7 @@ const authStore = useAuthStore()
 const loading = ref(true)
 const user = ref<any>(null)
 
-const avatarColors = ['#009688', '#2196f3', '#9c27b0', '#f44336', '#ff9800', '#607d8b']
+const avatarColors = ['#14365F', '#198754', '#234A74', '#0F3D75', '#157347', '#4F6F97']
 function getAvatarColor(name: string) {
   return avatarColors[(name?.charCodeAt(0) || 0) % avatarColors.length]
 }
@@ -257,34 +257,7 @@ async function fetchUser() {
     })
     user.value = data.data ?? data
   } catch {
-    user.value = {
-      id: route.params.id,
-      name: 'Budi Santoso',
-      email: 'budi.santoso@email.com',
-      phone: '08123456789',
-      birth_date: '15 Januari 1990',
-      gender: 'M',
-      nik: '3171012345678901',
-      occupation: 'Karyawan Swasta',
-      risk_profile: 'Moderat',
-      kyc_status: 'approved',
-      kyc_id: 1,
-      sid: 'IDD12345678',
-      ifua: 'IFUA00123456',
-      bank_name: 'Bank Mandiri',
-      account_number: '1230004567890',
-      account_name: 'BUDI SANTOSO',
-      is_active: true,
-      created_at: '2025-01-10T10:00:00Z',
-      last_login: new Date().toISOString(),
-      tx_count: 8,
-      total_invested: 45_000_000,
-      active_products: 3,
-      recent_transactions: [
-        { id: 1, product_name: 'Manulife Dana Saham', type: 'subscription', amount: 5_000_000, status: 'completed', created_at: '2025-01-15T10:00:00Z' },
-        { id: 2, product_name: 'Schroder 90 Plus', type: 'redemption', amount: 2_000_000, status: 'completed', created_at: '2025-01-12T09:00:00Z' }
-      ]
-    }
+    user.value = null
   } finally {
     loading.value = false
   }

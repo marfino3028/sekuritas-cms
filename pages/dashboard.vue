@@ -86,7 +86,7 @@
           <NuxtLink
             to="/kyc?filter=pending"
             class="text-xs font-medium px-3 py-1.5 rounded-lg border transition-colors"
-            style="color: #009688; border-color: #009688;"
+            style="color: #14365F; border-color: #14365F;"
           >
             Lihat Semua
           </NuxtLink>
@@ -142,7 +142,7 @@
           <NuxtLink
             to="/transactions"
             class="text-xs font-medium px-3 py-1.5 rounded-lg border transition-colors"
-            style="color: #009688; border-color: #009688;"
+            style="color: #14365F; border-color: #14365F;"
           >
             Lihat Semua
           </NuxtLink>
@@ -218,7 +218,7 @@ const stats = ref({
 const recentKyc = ref<any[]>([])
 const recentTransactions = ref<any[]>([])
 
-const avatarColors = ['#009688', '#2196f3', '#9c27b0', '#f44336', '#ff9800', '#607d8b']
+const avatarColors = ['#14365F', '#198754', '#234A74', '#0F3D75', '#157347', '#4F6F97']
 function getAvatarColor(name: string) {
   return avatarColors[name.charCodeAt(0) % avatarColors.length]
 }
@@ -251,22 +251,22 @@ async function fetchDashboardData() {
       totalAum: data.total_aum ?? 0
     }
   } catch {
-    // Use mock data for demo
-    stats.value = { totalUsers: 1284, pendingKyc: 23, activeInvestors: 876, totalAum: 125_000_000_000 }
+    stats.value = { totalUsers: 0, pendingKyc: 0, activeInvestors: 0, totalAum: 0 }
   } finally {
     loadingStats.value = false
   }
 
   try {
     const data = await $fetch<any[]>(`${config.public.apiBase}/kyc?status=all&per_page=5`, { headers })
-    recentKyc.value = Array.isArray(data) ? data : data?.data ?? []
+    const list = Array.isArray(data) ? data : data?.data ?? []
+    // API KYC menaruh nama di user.name — ratakan untuk kartu ini
+    recentKyc.value = list.map((k: any) => ({
+      ...k,
+      name: k.name ?? k.user?.name ?? 'Nasabah',
+      submitted_at: k.submitted_at ? new Date(k.submitted_at).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : '-'
+    }))
   } catch {
-    recentKyc.value = [
-      { id: 1, name: 'Budi Santoso', status: 'pending', submitted_at: '2 jam lalu' },
-      { id: 2, name: 'Siti Rahayu', status: 'approved', submitted_at: '5 jam lalu' },
-      { id: 3, name: 'Ahmad Fauzi', status: 'pending', submitted_at: '1 hari lalu' },
-      { id: 4, name: 'Dewi Lestari', status: 'rejected', submitted_at: '1 hari lalu' }
-    ]
+    recentKyc.value = []
   } finally {
     loadingKyc.value = false
   }
@@ -275,12 +275,7 @@ async function fetchDashboardData() {
     const data = await $fetch<any[]>(`${config.public.apiBase}/transactions?per_page=5`, { headers })
     recentTransactions.value = Array.isArray(data) ? data : data?.data ?? []
   } catch {
-    recentTransactions.value = [
-      { id: 1, user_name: 'Budi Santoso', product_name: 'Manulife Dana Saham', type: 'subscription', amount: 5_000_000, status: 'completed' },
-      { id: 2, user_name: 'Siti Rahayu', product_name: 'Schroder 90 Plus', type: 'redemption', amount: 2_500_000, status: 'pending' },
-      { id: 3, user_name: 'Ahmad Fauzi', product_name: 'Mandiri Pasar Uang', type: 'subscription', amount: 10_000_000, status: 'completed' },
-      { id: 4, user_name: 'Rina Andriani', product_name: 'Bahana MES Pendapatan Tetap', type: 'subscription', amount: 3_000_000, status: 'pending' }
-    ]
+    recentTransactions.value = []
   } finally {
     loadingTransactions.value = false
   }

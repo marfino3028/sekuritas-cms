@@ -1,20 +1,18 @@
 <template>
   <div class="min-h-screen relative overflow-hidden flex items-center justify-center px-4"
-       style="background: linear-gradient(160deg, #0f172a 0%, #7D0001 45%, #0c1a30 100%)">
+       style="background: linear-gradient(160deg, #00214A 0%, #14365F 50%, #0F3D75 100%)">
     <!-- Decorative orbs -->
     <div class="absolute -top-40 -right-40 w-[500px] h-[500px] rounded-full pointer-events-none"
-         style="background: radial-gradient(circle, rgba(164,0,1,0.22) 0%, transparent 65%)"></div>
+         style="background: radial-gradient(circle, rgba(20,54,95,0.22) 0%, transparent 65%)"></div>
     <div class="absolute -bottom-32 -left-32 w-96 h-96 rounded-full pointer-events-none"
          style="background: radial-gradient(circle, rgba(14,165,233,0.15) 0%, transparent 65%)"></div>
 
     <div class="relative z-10 w-full max-w-md">
       <!-- Logo section -->
       <div class="text-center mb-8">
-        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-4 shadow-lg bg-white">
-          <img src="/logo.png" alt="Victoria Sekuritas" class="w-11 h-11 object-contain" />
-        </div>
-        <h1 class="text-2xl font-bold text-white tracking-tight">Victoria Sekuritas — CMS</h1>
-        <p class="text-sm mt-1" style="color: #D59997">Admin Panel — Back Office</p>
+        <img src="/logo-white.png" alt="Danapathi Asset Management" class="h-16 w-auto mx-auto mb-4" />
+        <h1 class="text-xl font-bold text-white tracking-tight">CMS Admin</h1>
+        <p class="text-sm mt-1" style="color: #9FD6BB">Back Office — Danapathi Asset Management</p>
       </div>
 
       <!-- Login card -->
@@ -54,7 +52,7 @@
                 placeholder="admin@sekuritas.co.id"
                 class="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-xl text-sm bg-gray-50 focus:outline-none focus:ring-2 focus:bg-white transition-all"
                 :class="{ 'border-red-300 bg-red-50 focus:ring-red-200': authStore.error }"
-                style="--tw-ring-color: rgba(164,0,1,0.25)"
+                style="--tw-ring-color: rgba(20,54,95,0.25)"
                 @focus="authStore.error = null"
               />
             </div>
@@ -102,7 +100,7 @@
             type="submit"
             :disabled="authStore.loading"
             class="w-full py-3 px-4 text-white font-semibold rounded-xl transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg hover:shadow-xl hover:scale-[1.01] active:scale-[0.99]"
-            style="background: linear-gradient(135deg, #A40001, #7D0001)"
+            style="background: linear-gradient(135deg, #14365F, #0F2F55)"
           >
             <span v-if="!authStore.loading" class="flex items-center justify-center gap-2">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -128,7 +126,7 @@
       </div>
 
       <p class="text-center text-xs mt-6" style="color: #475569">
-        &copy; {{ new Date().getFullYear() }} Victoria Sekuritas — CMS v1.0
+        &copy; {{ new Date().getFullYear() }} Danapathi Asset Management — CMS v1.0
       </p>
     </div>
   </div>

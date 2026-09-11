@@ -12,45 +12,46 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Warna brand ASLI Victoria Sekuritas — merah #A40001 + netral hangat.
-        // Nama token dipertahankan agar seluruh class ikut berubah.
+        // Brand Danapathi Asset Management — navy #14365F/#00214A + hijau #198754.
+        // Nama token lama dipertahankan agar seluruh class ikut berubah.
         sidebar: {
-          DEFAULT: '#7D0001', // merah tua (sidebar gelap)
-          hover: '#8F0001',
-          active: '#4A0000',
-          border: '#8F0001'
+          DEFAULT: '#00214A', // navy gelap (sidebar)
+          hover: '#14365F',
+          active: '#0F2F5F',
+          border: '#14365F'
         },
         accent: {
-          DEFAULT: '#A40001', // merah brand (tombol/primary)
-          light: '#C85155',
-          dark: '#8F0001',
-          50: '#FBEAEA',
-          100: '#F6D0D1',
-          500: '#A40001',
-          600: '#8F0001',
-          700: '#7D0001'
+          DEFAULT: '#14365F', // navy (tombol/primary)
+          light: '#234A74',
+          dark: '#0F2F5F',
+          50: '#EEF3F9',
+          100: '#D9E3EF',
+          500: '#14365F',
+          600: '#0F2F5F',
+          700: '#00214A'
         },
         gold: {
-          DEFAULT: '#C67177', // aksen rose (dari logo), dulu "gold"
-          light: '#D59997',
-          dark: '#A0474E'
+          DEFAULT: '#198754', // aksen hijau Danapathi (dulu "gold")
+          light: '#6CBF96',
+          dark: '#146B40'
         },
-        // Override palet 'teal' bawaan → merah Victoria (jaring pengaman kelas teal-*).
+        // Override palet 'teal' bawaan → navy (jaring pengaman kelas teal-*).
         teal: {
-          50:  '#FBEAEA',
-          100: '#F6D0D1',
-          200: '#EBA6A8',
-          300: '#DE7F81',
-          400: '#C85155',
-          500: '#A40001',
-          600: '#8F0001',
-          700: '#7D0001',
-          800: '#630001',
-          900: '#4A0000'
+          50:  '#EEF3F9',
+          100: '#D9E3EF',
+          200: '#B3C6DD',
+          300: '#8AA5C6',
+          400: '#4F6F97',
+          500: '#14365F',
+          600: '#0F2F5F',
+          700: '#082C53',
+          800: '#00214A',
+          900: '#001633'
         }
       },
       fontFamily: {
-        sans: ['Plus Jakarta Sans', 'Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif']
+        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
       }
     }
   },

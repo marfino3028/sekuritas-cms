@@ -180,7 +180,7 @@
             <button v-for="p in visiblePages" :key="p" @click="changePage(p)"
               class="w-8 h-8 rounded text-xs font-medium transition-colors"
               :class="p === pagination.page ? 'text-white' : 'text-gray-600 hover:bg-gray-100'"
-              :style="p === pagination.page ? 'background-color: #009688;' : ''">{{ p }}</button>
+              :style="p === pagination.page ? 'background-color: #14365F;' : ''">{{ p }}</button>
             <button :disabled="pagination.page === pagination.totalPages" @click="changePage(pagination.page + 1)"
               class="p-1.5 rounded text-gray-500 hover:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
@@ -217,7 +217,7 @@ const visiblePages = computed(() => {
   return pages
 })
 
-const avatarColors = ['#009688', '#2196f3', '#9c27b0', '#f44336', '#ff9800', '#607d8b']
+const avatarColors = ['#14365F', '#198754', '#234A74', '#0F3D75', '#157347', '#4F6F97']
 function getAvatarColor(name: string) {
   return avatarColors[(name?.charCodeAt(0) || 0) % avatarColors.length]
 }
@@ -310,17 +310,10 @@ async function fetchTransactions() {
       summary.value = data.summary
     }
   } catch {
-    transactions.value = [
-      { id: 1, ref_number: 'TXN-20250115-001', user_name: 'Budi Santoso', product_name: 'Manulife Dana Saham', fund_code: 'MLDNS', type: 'subscription', amount: 5_000_000, status: 'completed', created_at: '2025-01-15T10:30:00Z' },
-      { id: 2, ref_number: 'TXN-20250115-002', user_name: 'Siti Rahayu', product_name: 'Schroder 90 Plus', fund_code: 'SPTR9', type: 'redemption', amount: 2_500_000, status: 'pending', created_at: '2025-01-15T11:00:00Z' },
-      { id: 3, ref_number: 'TXN-20250114-003', user_name: 'Ahmad Fauzi', product_name: 'Mandiri Pasar Uang', fund_code: 'MPUMU', type: 'subscription', amount: 10_000_000, status: 'completed', created_at: '2025-01-14T09:15:00Z' },
-      { id: 4, ref_number: 'TXN-20250114-004', user_name: 'Dewi Lestari', product_name: 'Bahana MES Pendapatan Tetap Syariah', fund_code: 'BPTSY', type: 'subscription', amount: 3_000_000, status: 'completed', created_at: '2025-01-14T14:30:00Z' },
-      { id: 5, ref_number: 'TXN-20250113-005', user_name: 'Rudi Hermawan', product_name: 'Manulife Dana Saham', fund_code: 'MLDNS', type: 'switching', amount: 7_500_000, status: 'failed', created_at: '2025-01-13T16:00:00Z' },
-      { id: 6, ref_number: 'TXN-20250113-006', user_name: 'Rina Andriani', product_name: 'Mandiri Pasar Uang', fund_code: 'MPUMU', type: 'redemption', amount: 1_500_000, status: 'completed', created_at: '2025-01-13T10:00:00Z' }
-    ]
-    pagination.value.total = 6
+    transactions.value = []
+    pagination.value.total = 0
     pagination.value.totalPages = 1
-    summary.value = { pending: 1, completed: 4, failed: 1, totalVolume: 29_500_000 }
+    summary.value = { pending: 0, completed: 0, failed: 0, totalVolume: 0 }
   } finally {
     loading.value = false
   }
