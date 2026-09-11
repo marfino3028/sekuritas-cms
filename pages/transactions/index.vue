@@ -310,17 +310,10 @@ async function fetchTransactions() {
       summary.value = data.summary
     }
   } catch {
-    transactions.value = [
-      { id: 1, ref_number: 'TXN-20250115-001', user_name: 'Budi Santoso', product_name: 'Manulife Dana Saham', fund_code: 'MLDNS', type: 'subscription', amount: 5_000_000, status: 'completed', created_at: '2025-01-15T10:30:00Z' },
-      { id: 2, ref_number: 'TXN-20250115-002', user_name: 'Siti Rahayu', product_name: 'Schroder 90 Plus', fund_code: 'SPTR9', type: 'redemption', amount: 2_500_000, status: 'pending', created_at: '2025-01-15T11:00:00Z' },
-      { id: 3, ref_number: 'TXN-20250114-003', user_name: 'Ahmad Fauzi', product_name: 'Mandiri Pasar Uang', fund_code: 'MPUMU', type: 'subscription', amount: 10_000_000, status: 'completed', created_at: '2025-01-14T09:15:00Z' },
-      { id: 4, ref_number: 'TXN-20250114-004', user_name: 'Dewi Lestari', product_name: 'Bahana MES Pendapatan Tetap Syariah', fund_code: 'BPTSY', type: 'subscription', amount: 3_000_000, status: 'completed', created_at: '2025-01-14T14:30:00Z' },
-      { id: 5, ref_number: 'TXN-20250113-005', user_name: 'Rudi Hermawan', product_name: 'Manulife Dana Saham', fund_code: 'MLDNS', type: 'switching', amount: 7_500_000, status: 'failed', created_at: '2025-01-13T16:00:00Z' },
-      { id: 6, ref_number: 'TXN-20250113-006', user_name: 'Rina Andriani', product_name: 'Mandiri Pasar Uang', fund_code: 'MPUMU', type: 'redemption', amount: 1_500_000, status: 'completed', created_at: '2025-01-13T10:00:00Z' }
-    ]
-    pagination.value.total = 6
+    transactions.value = []
+    pagination.value.total = 0
     pagination.value.totalPages = 1
-    summary.value = { pending: 1, completed: 4, failed: 1, totalVolume: 29_500_000 }
+    summary.value = { pending: 0, completed: 0, failed: 0, totalVolume: 0 }
   } finally {
     loading.value = false
   }

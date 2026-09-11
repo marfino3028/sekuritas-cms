@@ -39,11 +39,11 @@
                 class="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"
               >
                 <option value="">Pilih jenis...</option>
-                <option value="saham">Reksa Dana Saham</option>
-                <option value="pendapatan_tetap">Reksa Dana Pendapatan Tetap</option>
-                <option value="campuran">Reksa Dana Campuran</option>
-                <option value="pasar_uang">Reksa Dana Pasar Uang</option>
-                <option value="index">Reksa Dana Indeks</option>
+                <option value="money_market">Reksa Dana Pasar Uang</option>
+                <option value="fixed_income">Reksa Dana Pendapatan Tetap</option>
+                <option value="sharia">Reksa Dana Syariah</option>
+                <option value="balanced">Reksa Dana Campuran</option>
+                <option value="equity">Reksa Dana Saham</option>
               </select>
             </div>
             <div class="sm:col-span-2">
@@ -73,12 +73,12 @@
             <div>
               <label class="block text-sm font-medium text-gray-700 mb-1.5">Manajer Investasi <span class="text-red-500">*</span></label>
               <select
-                v-model="form.investment_manager_id"
+                v-model="form.investment_manager"
                 required
                 class="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"
               >
                 <option value="">Pilih MI...</option>
-                <option v-for="mi in investmentManagers" :key="mi.id" :value="mi.id">{{ mi.name }}</option>
+                <option v-for="mi in investmentManagers" :key="mi.id" :value="mi.name">{{ mi.name }}</option>
               </select>
             </div>
             <div>
@@ -245,7 +245,7 @@ const errorMessage = ref('')
 const form = reactive({
   fund_code: '',
   name: '',
-  investment_manager_id: '',
+  investment_manager: '',
   custodian_bank: '',
   fund_type: '',
   risk_level: 3,
@@ -284,7 +284,7 @@ async function handleSubmit() {
     await $fetch(`${config.public.apiBase}/products`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${authStore.token}` },
-      body: form
+      body: { ...form, nav_date: new Date().toISOString().slice(0, 10), min_redemption_unit: 1 }
     })
     router.push('/products')
   } catch (err: any) {

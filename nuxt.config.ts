@@ -24,6 +24,10 @@ export default defineNuxtConfig({
   },
 
   css: ['~/assets/css/main.css'],
+  // Komponen dipakai tanpa prefix folder (<StatusBadge>, <StatsCard>, <ConfirmModal>),
+  // bukan <UiStatusBadge> — tanpa ini semua badge & kartu statistik tidak tampil.
+  components: [{ path: '~/components', pathPrefix: false }],
+
   modules: ['@pinia/nuxt', '@nuxtjs/tailwindcss'],
 
   runtimeConfig: {

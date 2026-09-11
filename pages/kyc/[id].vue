@@ -598,9 +598,13 @@ async function fetchKyc() {
 }
 
 // InfoField inline component
+// (render function — opsi `template:` string butuh compiler runtime yang tidak ada di build Nuxt)
 const InfoField = defineComponent({
-  props: { label: String, value: String },
-  template: `<div><p class="text-xs text-gray-500 mb-1">{{ label }}</p><p class="text-sm font-medium text-gray-900">{{ value || '-' }}</p></div>`
+  props: { label: String, value: [String, Number] },
+  setup: (props) => () => h('div', [
+    h('p', { class: 'text-xs text-gray-500 mb-1' }, props.label),
+    h('p', { class: 'text-sm font-medium text-gray-900' }, props.value || props.value === 0 ? String(props.value) : '-'),
+  ])
 })
 
 onMounted(() => fetchKyc())

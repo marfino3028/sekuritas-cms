@@ -257,34 +257,7 @@ async function fetchUser() {
     })
     user.value = data.data ?? data
   } catch {
-    user.value = {
-      id: route.params.id,
-      name: 'Budi Santoso',
-      email: 'budi.santoso@email.com',
-      phone: '08123456789',
-      birth_date: '15 Januari 1990',
-      gender: 'M',
-      nik: '3171012345678901',
-      occupation: 'Karyawan Swasta',
-      risk_profile: 'Moderat',
-      kyc_status: 'approved',
-      kyc_id: 1,
-      sid: 'IDD12345678',
-      ifua: 'IFUA00123456',
-      bank_name: 'Bank Mandiri',
-      account_number: '1230004567890',
-      account_name: 'BUDI SANTOSO',
-      is_active: true,
-      created_at: '2025-01-10T10:00:00Z',
-      last_login: new Date().toISOString(),
-      tx_count: 8,
-      total_invested: 45_000_000,
-      active_products: 3,
-      recent_transactions: [
-        { id: 1, product_name: 'Manulife Dana Saham', type: 'subscription', amount: 5_000_000, status: 'completed', created_at: '2025-01-15T10:00:00Z' },
-        { id: 2, product_name: 'Schroder 90 Plus', type: 'redemption', amount: 2_000_000, status: 'completed', created_at: '2025-01-12T09:00:00Z' }
-      ]
-    }
+    user.value = null
   } finally {
     loading.value = false
   }

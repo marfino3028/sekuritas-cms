@@ -336,14 +336,8 @@ async function fetchProducts() {
       pagination.value.totalPages = data.meta?.last_page ?? data.last_page ?? 1
     }
   } catch {
-    products.value = [
-      { id: 1, fund_code: 'MLDNS', name: 'Manulife Dana Saham', investment_manager: 'Manulife Aset Manajemen', fund_type: 'saham', nav_per_unit: 8750, performance_1yr: 12.5, aum: 5_200_000_000_000, is_active: true, is_syariah: false },
-      { id: 2, fund_code: 'SPTR9', name: 'Schroder 90 Plus Equity', investment_manager: 'Schroder Investment Management', fund_type: 'saham', nav_per_unit: 3215, performance_1yr: 8.2, aum: 2_800_000_000_000, is_active: true, is_syariah: false },
-      { id: 3, fund_code: 'MPUMU', name: 'Mandiri Pasar Uang', investment_manager: 'Mandiri Investasi', fund_type: 'pasar_uang', nav_per_unit: 1025, performance_1yr: 4.8, aum: 8_500_000_000_000, is_active: true, is_syariah: false },
-      { id: 4, fund_code: 'BPTSY', name: 'Bahana MES Pendapatan Tetap Syariah', investment_manager: 'Bahana TCW', fund_type: 'pendapatan_tetap', nav_per_unit: 2148, performance_1yr: 6.1, aum: 1_200_000_000_000, is_active: true, is_syariah: true },
-      { id: 5, fund_code: 'PRIND', name: 'Prospera Indonesia Balanced', investment_manager: 'Prospera Asset Mgmt', fund_type: 'campuran', nav_per_unit: 1890, performance_1yr: -2.3, aum: 950_000_000_000, is_active: false, is_syariah: false }
-    ]
-    pagination.value.total = 5
+    products.value = []
+    pagination.value.total = 0
     pagination.value.totalPages = 1
   } finally {
     loading.value = false
