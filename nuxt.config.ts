@@ -15,7 +15,11 @@ export default defineNuxtConfig({
         { name: 'description', content: 'Danapathi Asset Management — CMS Admin Panel platform reksa dana' }
       ],
       link: [
-        { rel: 'icon', type: 'image/png', href: '/favicon.png' },
+        // Nama file baru (bukan /favicon.png) agar browser tidak memakai favicon Victoria yang ter-cache
+        { rel: 'icon', type: 'image/png', sizes: '64x64', href: '/favicon-danapathi.png' },
+        { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/icon-192.png' },
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap' }
