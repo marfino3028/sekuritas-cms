@@ -4,10 +4,10 @@ FROM node:20-alpine AS builder
 WORKDIR /app
 
 # Copy package files
-COPY package.json ./
+COPY package.json package-lock.json ./
 
 # Install dependencies
-RUN npm install
+RUN npm ci
 
 # Copy all source files
 COPY . .
@@ -16,6 +16,9 @@ COPY . .
 # CMS memakai prefix /api/cms. Override: docker build --build-arg NUXT_PUBLIC_API_BASE=https://api.domain/api/cms
 ARG NUXT_PUBLIC_API_BASE=https://api.hamztech.my.id/api/cms
 ENV NUXT_PUBLIC_API_BASE=$NUXT_PUBLIC_API_BASE
+# URL web depan — dipakai untuk "Salin link" referral promo di menu Event.
+ARG NUXT_PUBLIC_FRONTEND_BASE=http://localhost:3000
+ENV NUXT_PUBLIC_FRONTEND_BASE=$NUXT_PUBLIC_FRONTEND_BASE
 
 # Build the Nuxt app (SSR disabled → static output)
 RUN npm run generate
