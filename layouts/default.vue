@@ -6,14 +6,14 @@
         'flex flex-col transition-all duration-300 ease-in-out flex-shrink-0',
         sidebarOpen ? 'w-64' : 'w-16'
       ]"
-      style="background: linear-gradient(180deg, #00214A 0%, #14365F 100%)"
+      style="background: linear-gradient(180deg, #0B203A 0%, #1D5191 100%)"
     >
       <!-- Logo -->
       <div class="flex items-center h-16 px-4 flex-shrink-0" style="border-bottom: 1px solid rgba(255,255,255,0.07)">
         <div class="flex items-center overflow-hidden" :class="sidebarOpen ? 'space-x-3' : 'justify-center w-full'">
-          <img v-if="sidebarOpen" src="/logo-white.png" alt="Danapathi Asset Management" class="h-9 w-auto" />
+          <img v-if="sidebarOpen" src="/logo-white.png" alt="LiF Manajemen Investasi" class="h-9 w-auto" />
           <div v-else class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 bg-white">
-            <img src="/logo-mark.png" alt="Danapathi" class="w-7 h-7 object-contain" />
+            <img src="/logo-mark.png" alt="LiF" class="w-7 h-7 object-contain" />
           </div>
         </div>
       </div>
@@ -22,7 +22,7 @@
       <nav class="flex-1 py-4 overflow-y-auto overflow-x-hidden">
         <div class="px-2 space-y-0.5">
           <NuxtLink
-            v-for="item in menuItems"
+            v-for="item in visibleMenuItems"
             :key="item.path"
             :to="item.path"
             class="flex items-center rounded-xl transition-all duration-150 group relative"
@@ -33,7 +33,7 @@
                 : 'text-slate-400 hover:text-white hover:bg-white/5'
             ]"
             :style="isActive(item.path)
-              ? 'background: rgba(255,255,255,0.08); border-left: 3px solid #198754;'
+              ? 'background: rgba(255,255,255,0.08); border-left: 3px solid #E8762E;'
               : 'border-left: 2px solid transparent;'"
           >
             <component :is="item.icon" class="w-5 h-5 flex-shrink-0" />
@@ -44,7 +44,7 @@
             <div
               v-if="!sidebarOpen"
               class="absolute left-full ml-2 px-2.5 py-1.5 rounded-lg text-white text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 shadow-lg"
-              style="background: #00214A; border: 1px solid rgba(255,255,255,0.1)"
+              style="background: #0B203A; border: 1px solid rgba(255,255,255,0.1)"
             >
               {{ item.label }}
             </div>
@@ -57,14 +57,14 @@
         <div class="flex items-center" :class="sidebarOpen ? 'space-x-3' : 'justify-center'">
           <div
             class="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0"
-            style="background: linear-gradient(135deg, #198754, #146B40)"
+            style="background: linear-gradient(135deg, #E8762E, #B95E24)"
           >
             {{ authStore.userInitials }}
           </div>
           <transition name="fade">
             <div v-if="sidebarOpen" class="overflow-hidden">
               <p class="text-white text-xs font-semibold truncate">{{ authStore.user?.name }}</p>
-              <p class="text-xs truncate capitalize" style="color: #8AA5C6">{{ authStore.user?.role?.replace('_', ' ') }}</p>
+              <p class="text-xs truncate capitalize" style="color: #7796BD">{{ roleLabel }}</p>
             </div>
           </transition>
         </div>
@@ -105,7 +105,7 @@
           <div class="flex items-center space-x-3 pl-3" style="border-left: 1px solid #f1f5f9">
             <div class="text-right hidden sm:block">
               <p class="text-sm font-semibold text-gray-800">{{ authStore.user?.name }}</p>
-              <p class="text-xs text-gray-400 capitalize">{{ authStore.user?.role?.replace('_', ' ') }}</p>
+              <p class="text-xs text-gray-400 capitalize">{{ roleLabel }}</p>
             </div>
             <button
               @click="handleLogout"
@@ -136,6 +136,7 @@ import { useRoute } from 'vue-router'
 const authStore = useAuthStore()
 const route = useRoute()
 const sidebarOpen = ref(true)
+const { canAccess, roleLabel } = usePermissions()
 
 const menuItems = [
   {
@@ -195,6 +196,9 @@ const menuItems = [
     }
   }
 ]
+
+// Menu disaring per role (lihat composables/usePermissions.ts)
+const visibleMenuItems = computed(() => menuItems.filter((item) => canAccess(item.path)))
 
 const pageTitles: Record<string, string> = {
   '/dashboard': 'Dashboard',

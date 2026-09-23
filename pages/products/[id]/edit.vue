@@ -210,7 +210,7 @@
             type="submit"
             :disabled="submitting"
             class="w-full py-2.5 px-4 text-white font-semibold rounded-lg text-sm transition-colors disabled:opacity-60 flex items-center justify-center space-x-2"
-            style="background-color: #14365F;"
+            style="background-color: #1D5191;"
           >
             <svg v-if="!submitting" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
@@ -249,7 +249,7 @@ const successMessage = ref('')
 const form = reactive({
   fund_code: '',
   name: '',
-  investment_manager: 'PT Danapathi Asset Management',
+  investment_manager: 'PT LiF Manajemen Investasi',
   custodian_bank: '',
   fund_type: '',
   risk_level: 3,
@@ -262,7 +262,7 @@ const form = reactive({
 })
 
 const investmentManagers = ref([
-  { id: 1, name: 'PT Danapathi Asset Management' }
+  { id: 1, name: 'PT LiF Manajemen Investasi' }
 ])
 
 async function fetchProduct() {

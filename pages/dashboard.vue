@@ -75,9 +75,9 @@
     </div>
 
     <!-- Two column section -->
-    <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
-      <!-- Recent KYC Submissions -->
-      <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+    <div class="grid grid-cols-1 gap-6" :class="canSeeKyc ? 'xl:grid-cols-2' : ''">
+      <!-- Recent KYC Submissions (role finance tidak punya akses KYC) -->
+      <div v-if="canSeeKyc" class="bg-white rounded-xl shadow-sm border border-gray-100">
         <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
           <div>
             <h3 class="font-semibold text-gray-900">KYC Terbaru</h3>
@@ -86,7 +86,7 @@
           <NuxtLink
             to="/kyc?filter=pending"
             class="text-xs font-medium px-3 py-1.5 rounded-lg border transition-colors"
-            style="color: #14365F; border-color: #14365F;"
+            style="color: #1D5191; border-color: #1D5191;"
           >
             Lihat Semua
           </NuxtLink>
@@ -142,7 +142,7 @@
           <NuxtLink
             to="/transactions"
             class="text-xs font-medium px-3 py-1.5 rounded-lg border transition-colors"
-            style="color: #14365F; border-color: #14365F;"
+            style="color: #1D5191; border-color: #1D5191;"
           >
             Lihat Semua
           </NuxtLink>
@@ -203,6 +203,8 @@ definePageMeta({ middleware: 'auth' })
 
 const config = useRuntimeConfig()
 const authStore = useAuthStore()
+const { canAccess } = usePermissions()
+const canSeeKyc = computed(() => canAccess('/kyc'))
 
 const loadingStats = ref(true)
 const loadingKyc = ref(true)
@@ -218,7 +220,7 @@ const stats = ref({
 const recentKyc = ref<any[]>([])
 const recentTransactions = ref<any[]>([])
 
-const avatarColors = ['#14365F', '#198754', '#234A74', '#0F3D75', '#157347', '#4F6F97']
+const avatarColors = ['#1D5191', '#E8762E', '#33629C', '#1A4882', '#D06A29', '#4A73A7']
 function getAvatarColor(name: string) {
   return avatarColors[name.charCodeAt(0) % avatarColors.length]
 }
@@ -256,7 +258,7 @@ async function fetchDashboardData() {
     loadingStats.value = false
   }
 
-  try {
+  if (canSeeKyc.value) try {
     const data = await $fetch<any[]>(`${config.public.apiBase}/kyc?status=all&per_page=5`, { headers })
     const list = Array.isArray(data) ? data : data?.data ?? []
     // API KYC menaruh nama di user.name — ratakan untuk kartu ini

@@ -12,46 +12,47 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Brand Danapathi Asset Management — navy #14365F/#00214A + hijau #198754.
-        // Nama token lama dipertahankan agar seluruh class ikut berubah.
+        // Brand PT LiF Manajemen Investasi — biru #1D5191 + navy #0B203A + oranye logo #E8762E
+        // (lihat sekuritas-infra/DESIGN_LIF.md). Nama token lama dipertahankan agar seluruh class ikut berubah.
         sidebar: {
-          DEFAULT: '#00214A', // navy gelap (sidebar)
-          hover: '#14365F',
-          active: '#0F2F5F',
-          border: '#14365F'
+          DEFAULT: '#0B203A', // navy footer LiF (sidebar)
+          hover: '#1A4882',
+          active: '#174074',
+          border: '#1A4882'
         },
         accent: {
-          DEFAULT: '#14365F', // navy (tombol/primary)
-          light: '#234A74',
-          dark: '#0F2F5F',
-          50: '#EEF3F9',
-          100: '#D9E3EF',
-          500: '#14365F',
-          600: '#0F2F5F',
-          700: '#00214A'
+          DEFAULT: '#1D5191', // biru LiF (tombol/primary)
+          light: '#33629C',
+          dark: '#174074',
+          50: '#EBF5FF',
+          100: '#D1DCE9',
+          500: '#1D5191',
+          600: '#1A4882',
+          700: '#0B203A'
         },
         gold: {
-          DEFAULT: '#198754', // aksen hijau Danapathi (dulu "gold")
-          light: '#6CBF96',
-          dark: '#146B40'
+          DEFAULT: '#E8762E', // aksen oranye logo LiF (dulu "gold")
+          light: '#EC9157',
+          dark: '#B95E24'
         },
-        // Override palet 'teal' bawaan → navy (jaring pengaman kelas teal-*).
+        // Override palet 'teal' bawaan → biru LiF (jaring pengaman kelas teal-*).
         teal: {
-          50:  '#EEF3F9',
-          100: '#D9E3EF',
-          200: '#B3C6DD',
-          300: '#8AA5C6',
-          400: '#4F6F97',
-          500: '#14365F',
-          600: '#0F2F5F',
-          700: '#082C53',
-          800: '#00214A',
-          900: '#001633'
+          50:  '#EBF5FF',
+          100: '#D1DCE9',
+          200: '#A4B9D3',
+          300: '#7796BD',
+          400: '#4A73A7',
+          500: '#1D5191',
+          600: '#1A4882',
+          700: '#174074',
+          800: '#113057',
+          900: '#0B203A'
         }
       },
       fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
-        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
+        // Futura Bk BT (font situs LiF) komersial → Jost sebagai pengganti
+        sans: ['Jost', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['Jost', 'ui-sans-serif', 'sans-serif']
       }
     }
   },

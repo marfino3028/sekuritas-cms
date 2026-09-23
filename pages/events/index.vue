@@ -54,7 +54,7 @@
                 <input type="file" accept="image/*" class="hidden" @change="uploadBanner(e, $event)" />
               </label>
               <button class="text-xs text-gray-500 hover:underline ml-3" @click="openEdit(e)">Edit</button>
-              <button class="text-xs text-red-500 hover:underline ml-3" @click="remove(e)">Hapus</button>
+              <button v-if="canDelete" class="text-xs text-red-500 hover:underline ml-3" @click="remove(e)">Hapus</button>
             </td>
           </tr>
         </tbody>
@@ -128,7 +128,7 @@
           </div>
           <div>
             <label class="text-xs font-semibold text-gray-600">Manajer Investasi *</label>
-            <input v-model="form.investment_manager" class="input-field" placeholder="PT Danapathi Asset Management" />
+            <input v-model="form.investment_manager" class="input-field" placeholder="PT LiF Manajemen Investasi" />
           </div>
           <div>
             <label class="text-xs font-semibold text-gray-600">Deskripsi</label>
@@ -173,6 +173,7 @@ definePageMeta({ middleware: 'auth' })
 
 const config = useRuntimeConfig()
 const authStore = useAuthStore()
+const { canDelete } = usePermissions() // hapus = super_admin saja
 const headers = computed(() => ({ Authorization: `Bearer ${authStore.token}` }))
 
 const loading = ref(true)

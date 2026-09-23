@@ -9,8 +9,7 @@ export default defineNuxtRouteMiddleware(() => {
     return navigateTo('/login')
   }
 
-  const allowedRoles = ['admin_ops', 'super_admin']
-  if (!authStore.user || !allowedRoles.includes(authStore.user.role)) {
+  if (!authStore.user || !(STAFF_ROLES as readonly string[]).includes(authStore.user.role)) {
     throw createError({
       statusCode: 403,
       statusMessage: 'Forbidden: Insufficient permissions'

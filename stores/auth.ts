@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia'
+import { STAFF_ROLES } from '~/composables/usePermissions'
 
 interface AdminUser {
   id: number
@@ -25,7 +26,7 @@ export const useAuthStore = defineStore('auth', {
 
   getters: {
     isAuthenticated: (state) => !!state.token && !!state.user,
-    isAdmin: (state) => state.user?.role === 'super_admin' || state.user?.role === 'admin_ops',
+    isAdmin: (state) => (STAFF_ROLES as readonly string[]).includes(state.user?.role ?? ''),
     isSuperAdmin: (state) => state.user?.role === 'super_admin',
     userInitials: (state) => {
       if (!state.user?.name) return 'A'

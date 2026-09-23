@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -56,11 +56,11 @@
 
   .btn-primary {
     @apply inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-white rounded-lg transition-colors disabled:opacity-60 disabled:cursor-not-allowed;
-    background-color: #14365F;
+    background-color: #1D5191;
   }
 
   .btn-primary:hover:not(:disabled) {
-    background-color: #0F2F5F;
+    background-color: #174074;
   }
 
   .btn-secondary {
