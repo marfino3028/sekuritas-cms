@@ -22,7 +22,7 @@
       <nav class="flex-1 py-4 overflow-y-auto overflow-x-hidden">
         <div class="px-2 space-y-0.5">
           <NuxtLink
-            v-for="item in menuItems"
+            v-for="item in visibleMenuItems"
             :key="item.path"
             :to="item.path"
             class="flex items-center rounded-xl transition-all duration-150 group relative"
@@ -64,7 +64,7 @@
           <transition name="fade">
             <div v-if="sidebarOpen" class="overflow-hidden">
               <p class="text-white text-xs font-semibold truncate">{{ authStore.user?.name }}</p>
-              <p class="text-xs truncate capitalize" style="color: #8AA5C6">{{ authStore.user?.role?.replace('_', ' ') }}</p>
+              <p class="text-xs truncate capitalize" style="color: #8AA5C6">{{ roleLabel }}</p>
             </div>
           </transition>
         </div>
@@ -105,7 +105,7 @@
           <div class="flex items-center space-x-3 pl-3" style="border-left: 1px solid #f1f5f9">
             <div class="text-right hidden sm:block">
               <p class="text-sm font-semibold text-gray-800">{{ authStore.user?.name }}</p>
-              <p class="text-xs text-gray-400 capitalize">{{ authStore.user?.role?.replace('_', ' ') }}</p>
+              <p class="text-xs text-gray-400 capitalize">{{ roleLabel }}</p>
             </div>
             <button
               @click="handleLogout"
@@ -136,6 +136,7 @@ import { useRoute } from 'vue-router'
 const authStore = useAuthStore()
 const route = useRoute()
 const sidebarOpen = ref(true)
+const { canAccess, roleLabel } = usePermissions()
 
 const menuItems = [
   {
@@ -195,6 +196,9 @@ const menuItems = [
     }
   }
 ]
+
+// Menu disaring per role (lihat composables/usePermissions.ts)
+const visibleMenuItems = computed(() => menuItems.filter((item) => canAccess(item.path)))
 
 const pageTitles: Record<string, string> = {
   '/dashboard': 'Dashboard',

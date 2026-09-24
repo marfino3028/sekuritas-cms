@@ -75,9 +75,9 @@
     </div>
 
     <!-- Two column section -->
-    <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
-      <!-- Recent KYC Submissions -->
-      <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+    <div class="grid grid-cols-1 gap-6" :class="canSeeKyc ? 'xl:grid-cols-2' : ''">
+      <!-- Recent KYC Submissions (role finance tidak punya akses KYC) -->
+      <div v-if="canSeeKyc" class="bg-white rounded-xl shadow-sm border border-gray-100">
         <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
           <div>
             <h3 class="font-semibold text-gray-900">KYC Terbaru</h3>
@@ -203,6 +203,8 @@ definePageMeta({ middleware: 'auth' })
 
 const config = useRuntimeConfig()
 const authStore = useAuthStore()
+const { canAccess } = usePermissions()
+const canSeeKyc = computed(() => canAccess('/kyc'))
 
 const loadingStats = ref(true)
 const loadingKyc = ref(true)
@@ -256,7 +258,7 @@ async function fetchDashboardData() {
     loadingStats.value = false
   }
 
-  try {
+  if (canSeeKyc.value) try {
     const data = await $fetch<any[]>(`${config.public.apiBase}/kyc?status=all&per_page=5`, { headers })
     const list = Array.isArray(data) ? data : data?.data ?? []
     // API KYC menaruh nama di user.name — ratakan untuk kartu ini

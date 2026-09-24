@@ -18,4 +18,9 @@ export default defineNuxtRouteMiddleware((to) => {
   if (!authStore.isAuthenticated) {
     return navigateTo('/login')
   }
+
+  // Menu di luar hak role → kembali ke dashboard
+  if (to.path !== '/dashboard' && !canAccessPath(to.path, authStore.user?.role)) {
+    return navigateTo('/dashboard')
+  }
 })

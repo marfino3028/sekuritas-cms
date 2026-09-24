@@ -128,6 +128,7 @@
                       {{ article.is_published ? 'Sembunyikan' : 'Publikasikan' }}
                     </button>
                     <button
+                      v-if="canDelete"
                       @click="deleteArticle(article)"
                       class="inline-flex items-center px-3 py-1.5 text-xs font-medium rounded-lg transition-colors text-red-600 bg-red-50 hover:bg-red-100"
                     >
@@ -175,6 +176,7 @@ definePageMeta({ middleware: 'auth' })
 
 const config = useRuntimeConfig()
 const authStore = useAuthStore()
+const { canDelete } = usePermissions() // hapus = super_admin saja
 
 const loading = ref(true)
 const articles = ref<any[]>([])
