@@ -34,7 +34,8 @@
           @change="fetchTransactions"
         >
           <option value="">Semua Status</option>
-          <option value="pending">Pending</option>
+          <option value="pending">Pending (belum bayar)</option>
+          <option value="paid">Dibayar · siap kirim S-INVEST</option>
           <option value="completed">Completed</option>
           <option value="failed">Failed</option>
           <option value="cancelled">Cancelled</option>
@@ -109,6 +110,7 @@
       </div>
 
       <div v-else>
+        <p v-if="notice" class="m-4 p-3 rounded-lg text-sm" :class="notice.ok ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-700'">{{ notice.text }}</p>
         <div class="overflow-x-auto">
         <table class="w-full min-w-[920px] text-sm">
           <thead>
@@ -120,6 +122,7 @@
               <th class="text-right px-5 py-3.5 text-xs font-semibold text-gray-500 uppercase tracking-wide whitespace-nowrap">Nominal</th>
               <th class="text-left px-5 py-3.5 text-xs font-semibold text-gray-500 uppercase tracking-wide whitespace-nowrap">Status</th>
               <th class="text-left px-5 py-3.5 text-xs font-semibold text-gray-500 uppercase tracking-wide whitespace-nowrap">Tanggal</th>
+              <th v-if="canProcess" class="text-left px-5 py-3.5 text-xs font-semibold text-gray-500 uppercase tracking-wide whitespace-nowrap">Aksi</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-gray-50">
@@ -154,6 +157,15 @@
                 <StatusBadge :status="tx.status" />
               </td>
               <td class="px-5 py-3.5 text-xs text-gray-500 whitespace-nowrap">{{ formatDate(tx.created_at) }}</td>
+              <td v-if="canProcess" class="px-5 py-3.5 whitespace-nowrap">
+                <!-- Order yang sudah dibayar (atau permintaan jual) diteruskan ke S-INVEST oleh Ops -->
+                <button v-if="tx.status === 'paid'" :disabled="processingId === tx.id"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold text-white disabled:opacity-60" style="background: #14365F"
+                  @click="processOrder(tx)">
+                  {{ processingId === tx.id ? 'Mengirim…' : 'Kirim ke S-INVEST' }}
+                </button>
+                <span v-else class="text-xs text-gray-300">—</span>
+              </td>
             </tr>
           </tbody>
         </table>
@@ -202,12 +214,36 @@ const route = useRoute()
 const loading = ref(true)
 const transactions = ref<any[]>([])
 const searchQuery = ref('')
-const statusFilter = ref('')
+const statusFilter = ref(String(route.query.status || ''))
 const typeFilter = ref('')
 const dateFrom = ref('')
 const dateTo = ref('')
 const pagination = ref({ page: 1, perPage: 15, total: 0, totalPages: 1 })
 const summary = ref({ pending: 0, completed: 0, failed: 0, totalVolume: 0 })
+
+// Kirim order ke S-INVEST: super_admin, admin, ops (finance hanya melihat)
+const { role } = usePermissions()
+const canProcess = computed(() => ['super_admin', 'admin', 'admin_ops'].includes(role.value ?? ''))
+const processingId = ref<number | null>(null)
+const notice = ref<{ ok: boolean; text: string } | null>(null)
+
+async function processOrder(tx: any) {
+  if (!confirm(`Kirim order ${tx.ref_number} (${tx.user_name}) ke S-INVEST?`)) return
+  processingId.value = tx.id
+  notice.value = null
+  try {
+    const res = await $fetch<any>(`${config.public.apiBase}/transactions/${tx.id}/process`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${authStore.token}` },
+    })
+    notice.value = { ok: true, text: res.message }
+    await fetchTransactions()
+  } catch (e: any) {
+    notice.value = { ok: false, text: e?.data?.message || 'Gagal mengirim order ke S-INVEST.' }
+  } finally {
+    processingId.value = null
+  }
+}
 
 const visiblePages = computed(() => {
   const total = pagination.value.totalPages

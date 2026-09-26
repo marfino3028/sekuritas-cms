@@ -29,6 +29,7 @@ const statusConfig: Record<string, BadgeConfig> = {
 
   // Transaction statuses
   completed: { badge: 'bg-green-100 text-green-800', dot: 'bg-green-500', label: 'Completed' },
+  paid: { badge: 'bg-indigo-100 text-indigo-800', dot: 'bg-indigo-500', label: 'Dibayar · Siap S-INVEST' },
   failed: { badge: 'bg-red-100 text-red-800', dot: 'bg-red-500', label: 'Failed' },
   cancelled: { badge: 'bg-gray-100 text-gray-600', dot: 'bg-gray-400', label: 'Cancelled' },
   processing: { badge: 'bg-blue-100 text-blue-800', dot: 'bg-blue-500', label: 'Processing' },
