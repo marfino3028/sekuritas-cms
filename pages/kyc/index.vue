@@ -104,7 +104,8 @@
                 <!-- Tahap S-INVEST: approved tapi SID belum terbit = perlu "Kirim ke S-INVEST" -->
                 <p v-if="item.status === 'approved'" class="text-[11px] mt-1"
                   :class="item.user?.sid_status === 'active' ? 'text-green-600' : 'text-amber-600'">
-                  {{ item.user?.sid_status === 'active' ? `SID ${item.user?.sid_number}` : 'Menunggu Kirim ke S-INVEST' }}
+                  {{ item.user?.sid_status === 'active' ? `SID ${item.user?.sid_number}`
+                    : item.user?.sid_status === 'processing' ? 'Diproses S-INVEST (menunggu SID dari KSEI)' : 'Menunggu Kirim ke S-INVEST' }}
                 </p>
               </td>
               <td class="px-5 py-3.5 whitespace-nowrap">
