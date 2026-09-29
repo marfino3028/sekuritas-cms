@@ -5,56 +5,6 @@
       <p class="text-sm text-gray-500 mt-0.5">Pilih laporan, atur filter, cek pratinjau, lalu unduh sebagai Excel atau CSV.</p>
     </div>
 
-<<<<<<< ours
-    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
-      <div
-        v-for="report in reports"
-        :key="report.id"
-        class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow"
-      >
-        <div class="flex items-start space-x-4">
-          <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" :class="report.iconBg">
-            <component :is="report.icon" class="w-5 h-5" :class="report.iconColor" />
-          </div>
-          <div class="flex-1">
-            <h3 class="font-semibold text-gray-900">{{ report.title }}</h3>
-            <p class="text-xs text-gray-500 mt-0.5 mb-4">{{ report.description }}</p>
-
-            <div class="space-y-2">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <input
-                  :id="`from-${report.id}`"
-                  v-model="report.dateFrom"
-                  type="date"
-                  class="flex-1 min-w-[120px] px-2 py-1.5 border border-gray-200 rounded-lg text-xs focus:outline-none focus:ring-1 focus:ring-teal-500"
-                />
-                <span class="text-gray-400 text-xs">–</span>
-                <input
-                  :id="`to-${report.id}`"
-                  v-model="report.dateTo"
-                  type="date"
-                  class="flex-1 min-w-[120px] px-2 py-1.5 border border-gray-200 rounded-lg text-xs focus:outline-none focus:ring-1 focus:ring-teal-500"
-                />
-              </div>
-              <button
-                @click="downloadReport(report)"
-                :disabled="report.downloading"
-                class="w-full py-2 text-sm font-medium text-white rounded-lg transition-all disabled:opacity-60 flex items-center justify-center space-x-2 hover:shadow-md"
-                style="background: linear-gradient(135deg, #14365F, #0F2F55);"
-              >
-                <svg v-if="!report.downloading" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
-                <svg v-else class="animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24">
-                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
-                </svg>
-                <span>{{ report.downloading ? 'Menyiapkan...' : 'Unduh Excel' }}</span>
-              </button>
-            </div>
-          </div>
-        </div>
-=======
     <!-- Pilih laporan -->
     <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
       <button v-for="r in reports" :key="r.id"
@@ -123,7 +73,6 @@
             </tr>
           </tbody>
         </table>
->>>>>>> theirs
       </div>
     </div>
   </div>
