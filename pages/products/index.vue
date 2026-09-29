@@ -41,11 +41,11 @@
           @change="fetchProducts"
         >
           <option value="">Semua Jenis</option>
-          <option value="saham">Saham</option>
-          <option value="pendapatan_tetap">Pendapatan Tetap</option>
-          <option value="campuran">Campuran</option>
-          <option value="pasar_uang">Pasar Uang</option>
-          <option value="index">Indeks</option>
+          <option value="money_market">Pasar Uang</option>
+          <option value="fixed_income">Pendapatan Tetap</option>
+          <option value="balanced">Campuran</option>
+          <option value="equity">Saham</option>
+          <option value="sharia">Syariah</option>
         </select>
         <select
           v-model="statusFilter"
@@ -248,16 +248,17 @@ function sort(key: string) {
 }
 
 function fundTypeLabel(type: string) {
+  // Nilai fund_type di API: money_market, fixed_income, balanced, equity, sharia
   const map: Record<string, string> = {
-    saham: 'Saham', pendapatan_tetap: 'Pendapatan Tetap', campuran: 'Campuran', pasar_uang: 'Pasar Uang', index: 'Indeks'
+    money_market: 'Pasar Uang', fixed_income: 'Pendapatan Tetap', balanced: 'Campuran', equity: 'Saham', sharia: 'Syariah'
   }
   return map[type] || type
 }
 
 function fundTypeClass(type: string) {
   const map: Record<string, string> = {
-    saham: 'bg-red-100 text-red-700', pendapatan_tetap: 'bg-blue-100 text-blue-700',
-    campuran: 'bg-purple-100 text-purple-700', pasar_uang: 'bg-green-100 text-green-700', index: 'bg-orange-100 text-orange-700'
+    equity: 'bg-red-100 text-red-700', fixed_income: 'bg-blue-100 text-blue-700',
+    balanced: 'bg-purple-100 text-purple-700', money_market: 'bg-green-100 text-green-700', sharia: 'bg-emerald-100 text-emerald-700'
   }
   return map[type] || 'bg-gray-100 text-gray-700'
 }
@@ -307,13 +308,13 @@ async function toggleActive(product: any) {
   const action = product.is_active ? 'nonaktifkan' : 'aktifkan'
   if (!confirm(`Yakin ingin ${action} produk "${product.name}"?`)) return
   try {
-    await $fetch(`${config.public.apiBase}/products/${product.id}/toggle`, {
+    const res = await $fetch<any>(`${config.public.apiBase}/products/${product.id}/toggle`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${authStore.token}` }
     })
-    product.is_active = !product.is_active
-  } catch {
-    product.is_active = !product.is_active
+    product.is_active = res?.data?.is_active ?? !product.is_active
+  } catch (e: any) {
+    alert(e?.data?.message || 'Gagal mengubah status produk.')
   }
 }
 
