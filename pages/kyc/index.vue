@@ -101,6 +101,11 @@
               <td class="px-5 py-3.5 text-gray-500 whitespace-nowrap">{{ formatDate(item.submitted_at) }}</td>
               <td class="px-5 py-3.5 whitespace-nowrap">
                 <StatusBadge :status="item.status" />
+                <!-- Tahap S-INVEST: approved tapi SID belum terbit = perlu "Kirim ke S-INVEST" -->
+                <p v-if="item.status === 'approved'" class="text-[11px] mt-1"
+                  :class="item.user?.sid_status === 'active' ? 'text-green-600' : 'text-amber-600'">
+                  {{ item.user?.sid_status === 'active' ? `SID ${item.user?.sid_number}` : 'Menunggu Kirim ke S-INVEST' }}
+                </p>
               </td>
               <td class="px-5 py-3.5 whitespace-nowrap">
                 <div class="flex items-center justify-end space-x-2">
@@ -226,12 +231,13 @@ const showRejectModal = ref(false)
 const selectedKyc = ref<any>(null)
 const rejectReason = ref('')
 
-const filters = [
+const filters = reactive([
   { label: 'Semua', value: 'all', count: undefined as number | undefined },
   { label: 'Pending', value: 'pending', count: undefined as number | undefined },
   { label: 'Approved', value: 'approved', count: undefined as number | undefined },
+  { label: 'Menunggu SID', value: 'sid_pending', count: undefined as number | undefined },
   { label: 'Rejected', value: 'rejected', count: undefined as number | undefined }
-]
+])
 
 const pagination = ref({ page: 1, perPage: 10, total: 0, totalPages: 1 })
 
@@ -335,6 +341,8 @@ async function fetchKyc() {
     const rawList = data.data ?? data
     // Backend mengembalikan relasi user secara nested (item.user.name/email),
     // bukan field flat di root — normalisasi di sini agar template selalu aman.
+    // Jumlah per tab dari statistik API
+    if (data.stats) filters.forEach((f) => { f.count = f.value === 'all' ? undefined : data.stats[f.value] })
     kycList.value = (rawList ?? []).map((item: any) => ({
       ...item,
       name: item.user?.name ?? item.mother_maiden_name ?? '(Tanpa nama)',
