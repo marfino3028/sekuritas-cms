@@ -72,7 +72,7 @@
                 Status KYC: <StatusBadge :status="kyc.status" class="ml-1" />
               </p>
               <p class="text-xs text-gray-500 mt-0.5">
-                Diajukan {{ formatDate(kyc.submitted_at) }} · Diproses oleh {{ kyc.reviewed_by || 'Belum diproses' }}
+                Diajukan {{ formatDate(kyc.submitted_at) }} · Diproses oleh {{ kyc.reviewed_by || (kyc.status === 'approved' ? 'Sistem (eKYC otomatis)' : 'Belum diproses') }}
               </p>
             </div>
           </div>
