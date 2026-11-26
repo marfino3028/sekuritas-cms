@@ -11,9 +11,9 @@
       <!-- Logo -->
       <div class="flex items-center h-16 px-4 flex-shrink-0" style="border-bottom: 1px solid rgba(255,255,255,0.07)">
         <div class="flex items-center overflow-hidden" :class="sidebarOpen ? 'space-x-3' : 'justify-center w-full'">
-          <img v-if="sidebarOpen" src="/logo-white.png" alt="Danapathi Asset Management" class="h-9 w-auto" />
+          <img v-if="sidebarOpen" src="/logo-white.png" alt="Lotus Andalan Sekuritas" class="h-9 w-auto" />
           <div v-else class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 bg-white">
-            <img src="/logo-mark.png" alt="Danapathi" class="w-7 h-7 object-contain" />
+            <img src="/logo-mark.png" alt="Lotus" class="w-7 h-7 object-contain" />
           </div>
         </div>
       </div>

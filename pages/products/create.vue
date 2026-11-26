@@ -52,7 +52,7 @@
                 v-model="form.name"
                 type="text"
                 required
-                placeholder="cth: Danapathi Equity Growth"
+                placeholder="cth: Lotus Equity Growth"
                 class="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"
               />
             </div>
@@ -245,7 +245,7 @@ const errorMessage = ref('')
 const form = reactive({
   fund_code: '',
   name: '',
-  investment_manager: 'PT Danapathi Asset Management',
+  investment_manager: 'PT Lotus Andalan Sekuritas',
   custodian_bank: '',
   fund_type: '',
   risk_level: 3,
@@ -258,7 +258,7 @@ const form = reactive({
 })
 
 const investmentManagers = ref([
-  { id: 1, name: 'PT Danapathi Asset Management' }
+  { id: 1, name: 'PT Lotus Andalan Sekuritas' }
 ])
 
 async function fetchManagers() {

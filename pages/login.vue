@@ -10,9 +10,9 @@
     <div class="relative z-10 w-full max-w-md">
       <!-- Logo section -->
       <div class="text-center mb-8">
-        <img src="/logo-white.png" alt="Danapathi Asset Management" class="h-16 w-auto mx-auto mb-4" />
+        <img src="/logo-white.png" alt="Lotus Andalan Sekuritas" class="h-16 w-auto mx-auto mb-4" />
         <h1 class="text-xl font-bold text-white tracking-tight">CMS Admin</h1>
-        <p class="text-sm mt-1" style="color: #9FD6BB">Back Office — Danapathi Asset Management</p>
+        <p class="text-sm mt-1" style="color: #9FD6BB">Back Office — Lotus Andalan Sekuritas</p>
       </div>
 
       <!-- Login card -->
@@ -126,7 +126,7 @@
       </div>
 
       <p class="text-center text-xs mt-6" style="color: #475569">
-        &copy; {{ new Date().getFullYear() }} Danapathi Asset Management — CMS v1.0
+        &copy; {{ new Date().getFullYear() }} Lotus Andalan Sekuritas — CMS v1.0
       </p>
     </div>
   </div>

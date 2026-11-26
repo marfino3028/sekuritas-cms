@@ -8,15 +8,15 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: 'Danapathi — CMS Admin',
+      title: 'Lotus — CMS Admin',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: 'Danapathi Asset Management — CMS Admin Panel platform reksa dana' }
+        { name: 'description', content: 'Lotus Andalan Sekuritas — CMS Admin Panel platform reksa dana' }
       ],
       link: [
         // Nama file baru (bukan /favicon.png) agar browser tidak memakai favicon Victoria yang ter-cache
-        { rel: 'icon', type: 'image/png', sizes: '64x64', href: '/favicon-danapathi.png' },
+        { rel: 'icon', type: 'image/png', sizes: '64x64', href: '/favicon-lotus.png' },
         { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/icon-192.png' },
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
         { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },

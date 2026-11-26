@@ -12,26 +12,26 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Brand Danapathi Asset Management — navy #14365F/#00214A + hijau #198754.
+        // Brand Lotus Andalan Sekuritas — navy #252B61 + hijau #9BCA41 (demo).
         // Nama token lama dipertahankan agar seluruh class ikut berubah.
         sidebar: {
-          DEFAULT: '#00214A', // navy gelap (sidebar)
-          hover: '#14365F',
-          active: '#0F2F5F',
-          border: '#14365F'
+          DEFAULT: '#1C2150', // navy gelap (sidebar)
+          hover: '#2D3577',
+          active: '#262D68',
+          border: '#2D3577'
         },
         accent: {
-          DEFAULT: '#14365F', // navy (tombol/primary)
-          light: '#234A74',
-          dark: '#0F2F5F',
+          DEFAULT: '#252B61', // navy (tombol/primary)
+          light: '#3A4485',
+          dark: '#1C2150',
           50: '#EEF3F9',
           100: '#D9E3EF',
-          500: '#14365F',
-          600: '#0F2F5F',
+          500: '#252B61',
+          600: '#1C2150',
           700: '#00214A'
         },
         gold: {
-          DEFAULT: '#198754', // aksen hijau Danapathi (dulu "gold")
+          DEFAULT: '#89B935', // aksen hijau Lotus (dulu "gold")
           light: '#6CBF96',
           dark: '#146B40'
         },
@@ -42,8 +42,8 @@ export default {
           200: '#B3C6DD',
           300: '#8AA5C6',
           400: '#4F6F97',
-          500: '#14365F',
-          600: '#0F2F5F',
+          500: '#252B61',
+          600: '#1C2150',
           700: '#082C53',
           800: '#00214A',
           900: '#001633'

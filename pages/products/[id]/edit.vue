@@ -249,7 +249,7 @@ const successMessage = ref('')
 const form = reactive({
   fund_code: '',
   name: '',
-  investment_manager: 'PT Danapathi Asset Management',
+  investment_manager: 'PT Lotus Andalan Sekuritas',
   custodian_bank: '',
   fund_type: '',
   risk_level: 3,
@@ -262,7 +262,7 @@ const form = reactive({
 })
 
 const investmentManagers = ref([
-  { id: 1, name: 'PT Danapathi Asset Management' }
+  { id: 1, name: 'PT Lotus Andalan Sekuritas' }
 ])
 
 async function fetchProduct() {

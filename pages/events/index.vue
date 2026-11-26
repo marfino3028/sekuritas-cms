@@ -128,7 +128,7 @@
           </div>
           <div>
             <label class="text-xs font-semibold text-gray-600">Manajer Investasi *</label>
-            <input v-model="form.investment_manager" class="input-field" placeholder="PT Danapathi Asset Management" />
+            <input v-model="form.investment_manager" class="input-field" placeholder="PT Lotus Andalan Sekuritas" />
           </div>
           <div>
             <label class="text-xs font-semibold text-gray-600">Deskripsi</label>
