@@ -108,7 +108,7 @@
             @click="$emit('page-change', page)"
             class="w-8 h-8 rounded text-xs font-medium transition-colors"
             :class="page === currentPage ? 'text-white' : 'text-gray-600 hover:bg-gray-100'"
-            :style="page === currentPage ? 'background-color: #1D5191;' : ''"
+            :style="page === currentPage ? 'background-color: #1673FF;' : ''"
           >{{ page }}</button>
           <button
             :disabled="currentPage === totalPages"

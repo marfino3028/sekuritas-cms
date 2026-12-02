@@ -52,7 +52,7 @@
                 v-model="form.name"
                 type="text"
                 required
-                placeholder="cth: LiF Money Market"
+                placeholder="cth: HamzTech Pasar Uang"
                 class="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"
               />
             </div>
@@ -209,7 +209,7 @@
             type="submit"
             :disabled="submitting"
             class="w-full py-2.5 px-4 text-white font-semibold rounded-lg text-sm transition-colors disabled:opacity-60 flex items-center justify-center space-x-2"
-            style="background-color: #1D5191;"
+            style="background-color: #1673FF;"
           >
             <svg v-if="!submitting" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
@@ -245,7 +245,7 @@ const errorMessage = ref('')
 const form = reactive({
   fund_code: '',
   name: '',
-  investment_manager: 'PT LiF Manajemen Investasi',
+  investment_manager: 'HamzTech Manajer Investasi (Demo)',
   custodian_bank: '',
   fund_type: '',
   risk_level: 3,
@@ -258,7 +258,7 @@ const form = reactive({
 })
 
 const investmentManagers = ref([
-  { id: 1, name: 'PT LiF Manajemen Investasi' }
+  { id: 1, name: 'HamzTech Manajer Investasi (Demo)' }
 ])
 
 async function fetchManagers() {

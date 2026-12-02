@@ -68,9 +68,9 @@ const colorConfig = {
     orb: 'radial-gradient(circle, #93c5fd, transparent)',
   },
   teal: {
-    gradient: 'linear-gradient(90deg, #1D5191, #113057)',
+    gradient: 'linear-gradient(90deg, #1673FF, #113057)',
     iconBg: '#f0fdf4',
-    iconColor: '#174074',
+    iconColor: '#0B3D91',
     orb: 'radial-gradient(circle, #99f6e4, transparent)',
   },
   yellow: {
@@ -80,7 +80,7 @@ const colorConfig = {
     orb: 'radial-gradient(circle, #fde68a, transparent)',
   },
   purple: {
-    gradient: 'linear-gradient(90deg, #E8762E, #EC9157)',
+    gradient: 'linear-gradient(90deg, #FF6A00, #FF9F52)',
     iconBg: '#f5f3ff',
     iconColor: '#A0474E',
     orb: 'radial-gradient(circle, #c4b5fd, transparent)',

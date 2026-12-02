@@ -86,7 +86,7 @@
           <NuxtLink
             to="/kyc?filter=pending"
             class="text-xs font-medium px-3 py-1.5 rounded-lg border transition-colors"
-            style="color: #1D5191; border-color: #1D5191;"
+            style="color: #1673FF; border-color: #1673FF;"
           >
             Lihat Semua
           </NuxtLink>
@@ -142,7 +142,7 @@
           <NuxtLink
             to="/transactions"
             class="text-xs font-medium px-3 py-1.5 rounded-lg border transition-colors"
-            style="color: #1D5191; border-color: #1D5191;"
+            style="color: #1673FF; border-color: #1673FF;"
           >
             Lihat Semua
           </NuxtLink>
@@ -220,7 +220,7 @@ const stats = ref({
 const recentKyc = ref<any[]>([])
 const recentTransactions = ref<any[]>([])
 
-const avatarColors = ['#1D5191', '#E8762E', '#33629C', '#1A4882', '#D06A29', '#4A73A7']
+const avatarColors = ['#1673FF', '#FF6A00', '#3F89FF', '#0F5FD9', '#E05D00', '#6FA6FF']
 function getAvatarColor(name: string) {
   return avatarColors[name.charCodeAt(0) % avatarColors.length]
 }

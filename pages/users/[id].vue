@@ -124,7 +124,7 @@
         <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
           <div class="flex items-center justify-between mb-4">
             <h4 class="font-semibold text-gray-900">Ringkasan Transaksi</h4>
-            <NuxtLink :to="`/transactions?user=${user.id}`" class="text-xs font-medium" style="color: #1D5191;">
+            <NuxtLink :to="`/transactions?user=${user.id}`" class="text-xs font-medium" style="color: #1673FF;">
               Lihat semua transaksi
             </NuxtLink>
           </div>
@@ -175,7 +175,7 @@
               v-if="user.kyc_id"
               :to="`/kyc/${user.kyc_id}`"
               class="w-full py-2.5 px-4 font-semibold rounded-lg text-sm transition-colors flex items-center justify-center space-x-2 text-white"
-              style="background-color: #1D5191;"
+              style="background-color: #1673FF;"
             >
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0" />
@@ -233,7 +233,7 @@ const authStore = useAuthStore()
 const loading = ref(true)
 const user = ref<any>(null)
 
-const avatarColors = ['#1D5191', '#E8762E', '#33629C', '#1A4882', '#D06A29', '#4A73A7']
+const avatarColors = ['#1673FF', '#FF6A00', '#3F89FF', '#0F5FD9', '#E05D00', '#6FA6FF']
 function getAvatarColor(name: string) {
   return avatarColors[(name?.charCodeAt(0) || 0) % avatarColors.length]
 }

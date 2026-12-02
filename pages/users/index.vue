@@ -136,7 +136,7 @@
             <button v-for="p in visiblePages" :key="p" @click="changePage(p)"
               class="w-8 h-8 rounded text-xs font-medium transition-colors"
               :class="p === pagination.page ? 'text-white' : 'text-gray-600 hover:bg-gray-100'"
-              :style="p === pagination.page ? 'background-color: #1D5191;' : ''">{{ p }}</button>
+              :style="p === pagination.page ? 'background-color: #1673FF;' : ''">{{ p }}</button>
             <button :disabled="pagination.page === pagination.totalPages" @click="changePage(pagination.page + 1)"
               class="p-1.5 rounded text-gray-500 hover:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
@@ -168,7 +168,7 @@ const visiblePages = computed(() => {
   return pages
 })
 
-const avatarColors = ['#1D5191', '#E8762E', '#33629C', '#1A4882', '#D06A29', '#4A73A7']
+const avatarColors = ['#1673FF', '#FF6A00', '#3F89FF', '#0F5FD9', '#E05D00', '#6FA6FF']
 function getAvatarColor(name: string) {
   return avatarColors[(name?.charCodeAt(0) || 0) % avatarColors.length]
 }

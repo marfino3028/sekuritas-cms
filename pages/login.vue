@@ -1,6 +1,6 @@
 <template>
   <div class="min-h-screen relative overflow-hidden flex items-center justify-center px-4"
-       style="background: linear-gradient(160deg, #0B203A 0%, #1D5191 50%, #1A4882 100%)">
+       style="background: linear-gradient(160deg, #071A3D 0%, #1673FF 50%, #0F5FD9 100%)">
     <!-- Decorative orbs -->
     <div class="absolute -top-40 -right-40 w-[500px] h-[500px] rounded-full pointer-events-none"
          style="background: radial-gradient(circle, rgba(29,81,145,0.22) 0%, transparent 65%)"></div>
@@ -10,9 +10,9 @@
     <div class="relative z-10 w-full max-w-md">
       <!-- Logo section -->
       <div class="text-center mb-8">
-        <img src="/logo-white.png" alt="LiF Manajemen Investasi" class="h-16 w-auto mx-auto mb-4" />
+        <img src="/logo-white.png" alt="HamzTech Reksa Dana" class="h-16 w-auto mx-auto mb-4" />
         <h1 class="text-xl font-bold text-white tracking-tight">CMS Admin</h1>
-        <p class="text-sm mt-1" style="color: #F1AC81">Back Office — LiF Manajemen Investasi</p>
+        <p class="text-sm mt-1" style="color: #FFBE8A">Back Office — HamzTech Reksa Dana (Demo)</p>
       </div>
 
       <!-- Login card -->
@@ -100,7 +100,7 @@
             type="submit"
             :disabled="authStore.loading"
             class="w-full py-3 px-4 text-white font-semibold rounded-xl transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg hover:shadow-xl hover:scale-[1.01] active:scale-[0.99]"
-            style="background: linear-gradient(135deg, #1D5191, #113057)"
+            style="background: linear-gradient(135deg, #1673FF, #113057)"
           >
             <span v-if="!authStore.loading" class="flex items-center justify-center gap-2">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -126,7 +126,7 @@
       </div>
 
       <p class="text-center text-xs mt-6" style="color: #475569">
-        &copy; {{ new Date().getFullYear() }} LiF Manajemen Investasi — CMS v1.0
+        &copy; {{ new Date().getFullYear() }} HamzTech Reksa Dana — CMS v1.0 (demo)
       </p>
     </div>
   </div>

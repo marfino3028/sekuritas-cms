@@ -6,14 +6,14 @@
         'flex flex-col transition-all duration-300 ease-in-out flex-shrink-0',
         sidebarOpen ? 'w-64' : 'w-16'
       ]"
-      style="background: linear-gradient(180deg, #0B203A 0%, #1D5191 100%)"
+      style="background: linear-gradient(180deg, #071A3D 0%, #1673FF 100%)"
     >
       <!-- Logo -->
       <div class="flex items-center h-16 px-4 flex-shrink-0" style="border-bottom: 1px solid rgba(255,255,255,0.07)">
         <div class="flex items-center overflow-hidden" :class="sidebarOpen ? 'space-x-3' : 'justify-center w-full'">
-          <img v-if="sidebarOpen" src="/logo-white.png" alt="LiF Manajemen Investasi" class="h-9 w-auto" />
+          <img v-if="sidebarOpen" src="/logo-white.png" alt="HamzTech Reksa Dana" class="h-9 w-auto" />
           <div v-else class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 bg-white">
-            <img src="/logo-mark.png" alt="LiF" class="w-7 h-7 object-contain" />
+            <img src="/logo-mark.png" alt="HamzTech" class="w-7 h-7 object-contain" />
           </div>
         </div>
       </div>
@@ -33,7 +33,7 @@
                 : 'text-slate-400 hover:text-white hover:bg-white/5'
             ]"
             :style="isActive(item.path)
-              ? 'background: rgba(255,255,255,0.08); border-left: 3px solid #E8762E;'
+              ? 'background: rgba(255,255,255,0.08); border-left: 3px solid #FF6A00;'
               : 'border-left: 2px solid transparent;'"
           >
             <component :is="item.icon" class="w-5 h-5 flex-shrink-0" />
@@ -44,7 +44,7 @@
             <div
               v-if="!sidebarOpen"
               class="absolute left-full ml-2 px-2.5 py-1.5 rounded-lg text-white text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 shadow-lg"
-              style="background: #0B203A; border: 1px solid rgba(255,255,255,0.1)"
+              style="background: #071A3D; border: 1px solid rgba(255,255,255,0.1)"
             >
               {{ item.label }}
             </div>
@@ -57,7 +57,7 @@
         <div class="flex items-center" :class="sidebarOpen ? 'space-x-3' : 'justify-center'">
           <div
             class="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0"
-            style="background: linear-gradient(135deg, #E8762E, #B95E24)"
+            style="background: linear-gradient(135deg, #FF6A00, #B84C00)"
           >
             {{ authStore.userInitials }}
           </div>

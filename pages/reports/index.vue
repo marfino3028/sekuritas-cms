@@ -10,7 +10,7 @@
       <button v-for="r in reports" :key="r.id"
         class="text-left rounded-xl border p-4 transition-all bg-white"
         :class="active.id === r.id ? 'border-transparent ring-2 shadow-sm' : 'border-gray-100 hover:border-gray-300'"
-        :style="active.id === r.id ? 'box-shadow: 0 0 0 2px #1D5191' : ''"
+        :style="active.id === r.id ? 'box-shadow: 0 0 0 2px #1673FF' : ''"
         @click="select(r)">
         <p class="text-sm font-semibold text-gray-900">{{ r.title }}</p>
         <p class="text-xs text-gray-500 mt-1 leading-snug">{{ r.description }}</p>

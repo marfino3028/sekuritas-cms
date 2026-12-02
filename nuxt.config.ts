@@ -8,21 +8,21 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: 'LiF Manajemen Investasi — CMS Admin',
+      title: 'HamzTech Reksa Dana — CMS Admin (Demo)',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: 'LiF Manajemen Investasi — CMS Admin Panel platform reksa dana' }
+        { name: 'description', content: 'HamzTech Reksa Dana (Demo) — CMS Admin Panel platform reksa dana' }
       ],
       link: [
         // Nama file baru (bukan /favicon.png) agar browser tidak memakai favicon brand lama yang ter-cache
-        { rel: 'icon', type: 'image/png', sizes: '64x64', href: '/favicon-lif.png' },
+        { rel: 'icon', type: 'image/png', sizes: '64x64', href: '/favicon-hamztech.png' },
         { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/icon-192.png' },
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
         { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700;800&display=swap' }
+        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap' }
       ]
     }
   },
