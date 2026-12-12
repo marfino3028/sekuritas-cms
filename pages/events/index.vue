@@ -252,7 +252,7 @@ async function toggle(e: any) {
   try {
     await $fetch(`${config.public.apiBase}/events/${e.id}/toggle`, { method: 'PUT', headers: headers.value })
     e.is_active = !e.is_active
-  } catch { /* ignore */ }
+  } catch (e: any) { alert(pesanGalat(e, 'Permintaan belum berhasil. Coba lagi.')) }
 }
 
 async function remove(e: any) {
@@ -260,7 +260,7 @@ async function remove(e: any) {
   try {
     await $fetch(`${config.public.apiBase}/events/${e.id}`, { method: 'DELETE', headers: headers.value })
     events.value = events.value.filter((x) => x.id !== e.id)
-  } catch { /* ignore */ }
+  } catch (e: any) { alert(pesanGalat(e, 'Permintaan belum berhasil. Coba lagi.')) }
 }
 
 // ---- Leaderboard ----
@@ -295,7 +295,7 @@ async function exportCsv() {
     a.download = `leaderboard-${lbEvent.value.code || lbEvent.value.id}.csv`
     a.click()
     URL.revokeObjectURL(url)
-  } catch { /* ignore */ } finally { exporting.value = false }
+  } catch (e: any) { alert(pesanGalat(e, 'Permintaan belum berhasil. Coba lagi.')) } finally { exporting.value = false }
 }
 
 const bannerUploading = ref<number | null>(null)

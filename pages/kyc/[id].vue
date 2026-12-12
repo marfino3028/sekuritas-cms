@@ -36,6 +36,11 @@
       </div>
     </div>
 
+    <div v-else-if="galat" class="bg-white rounded-xl border border-gray-100 p-8 text-center">
+      <p class="text-sm text-gray-700">{{ galat }}</p>
+      <button class="mt-4 px-4 py-2 rounded-lg text-sm font-semibold text-white" style="background: #252B61" @click="fetchKyc">Coba lagi</button>
+    </div>
+
     <div v-else-if="kyc" class="grid grid-cols-1 xl:grid-cols-3 gap-5">
       <!-- Left column: main data -->
       <div class="xl:col-span-2 space-y-5">
@@ -76,9 +81,9 @@
               </p>
             </div>
           </div>
-          <div v-if="kyc.status === 'rejected' && kyc.rejection_reason" class="text-right">
+          <div v-if="kyc.status === 'rejected' && kyc.rejected_reason" class="text-right">
             <p class="text-xs text-red-500 font-medium">Alasan Penolakan:</p>
-            <p class="text-xs text-red-600 mt-0.5 max-w-xs">{{ kyc.rejection_reason }}</p>
+            <p class="text-xs text-red-600 mt-0.5 max-w-xs">{{ kyc.rejected_reason }}</p>
           </div>
         </div>
 
@@ -113,9 +118,9 @@
             <InfoField label="Tanggal Lahir" :value="kyc.birth_date" />
             <InfoField label="Jenis Kelamin" :value="kyc.gender === 'M' ? 'Laki-laki' : 'Perempuan'" />
             <InfoField label="Status Perkawinan" :value="maritalLabels[kyc.marital_status] || kyc.marital_status" />
-            <InfoField label="Pendidikan Terakhir" :value="kyc.education" />
-            <InfoField label="Pekerjaan" :value="kyc.occupation" />
-            <InfoField label="Penghasilan Per Tahun" :value="kyc.annual_income" />
+            <InfoField label="Pendidikan Terakhir" :value="kyc.education?.toUpperCase()" />
+            <InfoField label="Pekerjaan" :value="kyc.occupation?.replace(/_/g, ' ')" />
+            <InfoField label="Penghasilan Per Tahun" :value="incomeLabels[kyc.income_level] || kyc.income_level" />
             <InfoField label="Sumber Dana" :value="kyc.source_of_fund" />
           </div>
           <div class="mt-4 pt-4 border-t border-gray-100">
@@ -253,6 +258,12 @@
               <span class="text-gray-400">Alamat kantor</span><span>{{ kyc.employment.office?.address || '-' }}</span>
             </div>
           </div>
+          <div v-if="eForm.length" class="text-sm space-y-1.5 pt-2 mb-3 border-t border-gray-50">
+            <p class="text-xs font-semibold text-gray-500 uppercase">Pembukaan rekening efek</p>
+            <div class="grid grid-cols-2 gap-x-3 gap-y-1 text-gray-700">
+              <template v-for="b in eForm" :key="b[0]"><span class="text-gray-400">{{ b[0] }}</span><span>{{ b[1] }}</span></template>
+            </div>
+          </div>
           <div v-if="kyc.additional_info" class="text-sm space-y-1.5 pt-2 border-t border-gray-50">
             <p class="text-xs font-semibold text-gray-500 uppercase">Investasi</p>
             <div class="grid grid-cols-2 gap-x-3 gap-y-1 text-gray-700">
@@ -363,9 +374,9 @@
             <button
               @click="showApproveModal = true"
               class="w-full py-2.5 px-4 text-white font-semibold rounded-lg text-sm transition-colors flex items-center justify-center space-x-2"
-              style="background-color: #14365F;"
-              @mouseover="(e) => ((e.currentTarget as HTMLElement).style.backgroundColor = '#0F2F5F')"
-              @mouseleave="(e) => ((e.currentTarget as HTMLElement).style.backgroundColor = '#14365F')"
+              style="background-color: #252B61;"
+              @mouseover="(e) => ((e.currentTarget as HTMLElement).style.backgroundColor = '#1C2150')"
+              @mouseleave="(e) => ((e.currentTarget as HTMLElement).style.backgroundColor = '#252B61')"
             >
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
@@ -447,6 +458,7 @@ const lightboxImage = ref<string | null>(null)
 const showApproveModal = ref(false)
 const showRejectModal = ref(false)
 const rejectReason = ref('')
+const galat = ref('')
 
 const ekycDecisionLabel = computed(() => ({
   approved: 'Terverifikasi',
@@ -460,7 +472,12 @@ const generatedIfua = ref('')
 const maritalLabels: Record<string, string> = {
   single: 'Belum Menikah',
   married: 'Menikah',
-  divorced: 'Cerai'
+  divorced: 'Cerai',
+  widowed: 'Cerai mati'
+}
+// Sama dengan pilihan di formulir web
+const incomeLabels: Record<string, string> = {
+  below_5jt: '< Rp 10 juta', '5jt_10jt': 'Rp 10–50 juta', '10jt_25jt': 'Rp 50–100 juta', '25jt_50jt': 'Rp 100–500 juta', above_50jt: '> Rp 500 juta'
 }
 
 function formatDate(dateStr: string) {
@@ -497,9 +514,9 @@ async function confirmApprove() {
       method: 'PUT',
       headers: { Authorization: `Bearer ${authStore.token}` }
     })
-  } catch { /* demo/offline: tetap tandai approved */ }
+    await fetchKyc()
+  } catch (e: any) { alert(pesanGalat(e, 'KYC belum bisa disetujui. Coba lagi.')) }
   finally {
-    kyc.value.status = 'approved'
     showApproveModal.value = false
     actionLoading.value = false
   }
@@ -515,10 +532,10 @@ async function issueSid() {
       method: 'POST',
       headers: { Authorization: `Bearer ${authStore.token}` }
     })
-    generatedSid.value = res?.data?.sid_number || generateSidMock()
-    generatedIfua.value = res?.data?.ifua_number || generateIfuaMock()
+    generatedSid.value = res.data.sid_number
+    generatedIfua.value = res.data.ifua_number
   } catch (e: any) {
-    alert(e?.data?.message || 'Gagal menerbitkan SID.')
+    alert(pesanGalat(e, 'Gagal menerbitkan SID.'))
   } finally {
     generatingSid.value = false
     issuingSid.value = false
@@ -535,26 +552,15 @@ async function confirmReject() {
     await $fetch(`${config.public.apiBase}/kyc/${route.params.id}/reject`, {
       method: 'PUT',
       headers: { Authorization: `Bearer ${authStore.token}` },
-      body: { reason: rejectReason.value }
+      body: { rejected_reason: rejectReason.value }
     })
-    kyc.value.status = 'rejected'
-    kyc.value.rejection_reason = rejectReason.value
     showRejectModal.value = false
-  } catch {
-    kyc.value.status = 'rejected'
-    kyc.value.rejection_reason = rejectReason.value
-    showRejectModal.value = false
+    await fetchKyc()
+  } catch (e: any) {
+    alert(pesanGalat(e, 'KYC belum bisa ditolak. Coba lagi.'))
   } finally {
     actionLoading.value = false
   }
-}
-
-function generateSidMock() {
-  return 'IDD' + Math.random().toString(36).toUpperCase().slice(2, 10)
-}
-
-function generateIfuaMock() {
-  return 'IFUA' + Date.now().toString().slice(-8)
 }
 
 async function fetchKyc() {
@@ -564,34 +570,10 @@ async function fetchKyc() {
       headers: { Authorization: `Bearer ${authStore.token}` }
     })
     kyc.value = data.data ?? data
-  } catch {
-    kyc.value = {
-      id: route.params.id,
-      name: 'Budi Santoso',
-      email: 'budi.santoso@email.com',
-      phone: '08123456789',
-      nik: '3171012345678901',
-      birth_date: '15 Januari 1990',
-      gender: 'M',
-      marital_status: 'married',
-      education: 'S1',
-      occupation: 'Karyawan Swasta',
-      annual_income: 'Rp 50–100 Juta/Tahun',
-      source_of_fund: 'Gaji',
-      address: 'Jl. Sudirman No. 45, RT 003/RW 002, Kel. Senayan, Kec. Kebayoran Baru, Jakarta Selatan 12190',
-      risk_profile: 'Moderat',
-      bank_name: 'Bank Mandiri',
-      account_number: '1230004567890',
-      account_name: 'BUDI SANTOSO',
-      ktp_photo: null,
-      selfie_photo: null,
-      sid: null,
-      ifua: null,
-      status: 'pending',
-      submitted_at: new Date().toISOString(),
-      reviewed_by: null,
-      rejection_reason: null
-    }
+    galat.value = ''
+  } catch (e: any) {
+    kyc.value = null
+    galat.value = pesanGalat(e, 'Detail KYC belum bisa dimuat.')
   } finally {
     loading.value = false
   }
@@ -599,6 +581,20 @@ async function fetchKyc() {
 
 // InfoField inline component
 // (render function — opsi `template:` string butuh compiler runtime yang tidak ada di build Nuxt)
+// Isian e-Form Lotus (langkah 1 dan 2) tersimpan di additional_info.account dan additional_info.personal
+const eForm = computed<[string, string][]>(() => {
+  const a = kyc.value?.additional_info?.account, p = kyc.value?.additional_info?.personal
+  if (!a && !p) return []
+  const produk: Record<string, string> = { saham_reguler: 'Saham reguler', saham_syariah: 'Saham syariah', obligasi: 'Obligasi' }
+  const layanan: Record<string, string> = { full_online: 'Full Online', full_service: 'Full Service' }
+  return ([
+    ['Kewarganegaraan', a?.citizenship], ['Produk', produk[a?.product] || a?.product], ['Sales', a?.sales || 'Langsung online'],
+    ['Tempat lahir', a?.birth_place], ['RDN', a?.rdn], ['Layanan', layanan[p?.service] || p?.service], ['Agama', p?.religion],
+    ['NPWP', p?.npwp_has === 'ada' ? p?.npwp : 'Tidak ada'], ['Nomor ponsel', p?.phone],
+    ['Alamat terkini', p?.same_address ? 'Sama dengan e-KTP' : [p?.curr_address, p?.curr_city, p?.curr_province, p?.curr_postal].filter(Boolean).join(', ')],
+  ] as [string, string][]).filter((b) => b[1])
+})
+
 const InfoField = defineComponent({
   props: { label: String, value: [String, Number] },
   setup: (props) => () => h('div', [

@@ -345,7 +345,8 @@ async function fetchTransactions() {
     if (data.summary) {
       summary.value = data.summary
     }
-  } catch {
+  } catch (e: any) {
+    notice.value = { ok: false, text: pesanGalat(e, 'Transaksi belum bisa dimuat.') }
     transactions.value = []
     pagination.value.total = 0
     pagination.value.totalPages = 1

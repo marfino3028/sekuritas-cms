@@ -1,5 +1,6 @@
 <template>
   <div class="space-y-5">
+    <p v-if="galat" role="alert" class="p-3 rounded-lg text-sm bg-red-50 text-red-700">{{ galat }}</p>
     <!-- Header -->
     <div class="flex items-center justify-between">
       <div>
@@ -155,6 +156,7 @@ const config = useRuntimeConfig()
 const authStore = useAuthStore()
 
 const loading = ref(true)
+const galat = ref('')
 const users = ref<any[]>([])
 const searchQuery = ref('')
 const kycFilter = ref('')
@@ -194,6 +196,7 @@ function changePage(page: number) {
 
 async function fetchUsers() {
   loading.value = true
+  galat.value = ''
   const headers = { Authorization: `Bearer ${authStore.token}` }
   const params = new URLSearchParams({
     page: String(pagination.value.page),
@@ -209,16 +212,11 @@ async function fetchUsers() {
       pagination.value.total = data.meta?.total ?? data.total ?? 0
       pagination.value.totalPages = data.meta?.last_page ?? data.last_page ?? 1
     }
-  } catch {
-    users.value = [
-      { id: 1, name: 'Budi Santoso', email: 'budi@email.com', phone: '08123456789', kyc_status: 'approved', sid: 'IDD12345678', created_at: '2025-01-10T10:00:00Z' },
-      { id: 2, name: 'Siti Rahayu', email: 'siti@email.com', phone: '08234567890', kyc_status: 'pending', sid: null, created_at: '2025-01-11T11:00:00Z' },
-      { id: 3, name: 'Ahmad Fauzi', email: 'ahmad@email.com', phone: '08345678901', kyc_status: 'approved', sid: 'IDD87654321', created_at: '2025-01-12T09:00:00Z' },
-      { id: 4, name: 'Dewi Lestari', email: 'dewi@email.com', phone: '08456789012', kyc_status: 'rejected', sid: null, created_at: '2025-01-13T08:00:00Z' },
-      { id: 5, name: 'Rudi Hermawan', email: 'rudi@email.com', phone: '08567890123', kyc_status: 'none', sid: null, created_at: '2025-01-14T07:00:00Z' }
-    ]
-    pagination.value.total = 5
+  } catch (e: any) {
+    users.value = []
+    pagination.value.total = 0
     pagination.value.totalPages = 1
+    galat.value = pesanGalat(e, 'Daftar nasabah belum bisa dimuat.')
   } finally {
     loading.value = false
   }

@@ -336,7 +336,8 @@ async function fetchProducts() {
       pagination.value.total = data.meta?.total ?? data.total ?? 0
       pagination.value.totalPages = data.meta?.last_page ?? data.last_page ?? 1
     }
-  } catch {
+  } catch (e: any) {
+    alert(pesanGalat(e, 'Produk belum bisa dimuat.'))
     products.value = []
     pagination.value.total = 0
     pagination.value.totalPages = 1
