@@ -1,5 +1,6 @@
 <template>
   <div class="space-y-5">
+    <p v-if="galat" role="alert" class="p-3 rounded-lg text-sm bg-red-50 text-red-700">{{ galat }}</p>
     <!-- Header -->
     <div class="flex items-center justify-between">
       <div>
@@ -179,6 +180,7 @@ const authStore = useAuthStore()
 const { canDelete } = usePermissions() // hapus = super_admin saja
 
 const loading = ref(true)
+const galat = ref('')
 const articles = ref<any[]>([])
 const searchQuery = ref('')
 const categoryFilter = ref('')
@@ -230,8 +232,8 @@ async function togglePublish(article: any) {
       headers: { Authorization: `Bearer ${authStore.token}` }
     })
     article.is_published = !article.is_published
-  } catch {
-    article.is_published = !article.is_published
+  } catch (e: any) {
+    alert(pesanGalat(e, 'Status artikel belum bisa diubah.'))
   }
 }
 
@@ -244,13 +246,14 @@ async function deleteArticle(article: any) {
     })
     articles.value = articles.value.filter(a => a.id !== article.id)
     pagination.value.total = Math.max(0, pagination.value.total - 1)
-  } catch {
-    /* ignore */
+  } catch (e: any) {
+    alert(pesanGalat(e, 'Artikel belum bisa dihapus.'))
   }
 }
 
 async function fetchArticles() {
   loading.value = true
+  galat.value = ''
   const headers = { Authorization: `Bearer ${authStore.token}` }
   const params = new URLSearchParams({
     page: String(pagination.value.page),
@@ -266,14 +269,11 @@ async function fetchArticles() {
       pagination.value.total = data.meta?.total ?? data.total ?? 0
       pagination.value.totalPages = data.meta?.last_page ?? data.last_page ?? 1
     }
-  } catch {
-    articles.value = [
-      { id: 1, title: 'Prospek Pasar Saham Indonesia 2026', category: 'Analisa Pasar', author: 'Tim Riset Sekuritas', is_published: true, published_at: '2026-01-15', image_url: '' },
-      { id: 2, title: 'Cara Memilih Reksa Dana untuk Pemula', category: 'Edukasi', author: 'Tim Riset Sekuritas', is_published: true, published_at: '2026-02-03', image_url: '' },
-      { id: 3, title: 'Strategi Diversifikasi Portofolio', category: 'Edukasi', author: 'Tim Riset Sekuritas', is_published: false, published_at: null, created_at: '2026-03-01', image_url: '' }
-    ]
-    pagination.value.total = 3
+  } catch (e: any) {
+    articles.value = []
+    pagination.value.total = 0
     pagination.value.totalPages = 1
+    galat.value = pesanGalat(e, 'Daftar artikel belum bisa dimuat.')
   } finally {
     loading.value = false
   }

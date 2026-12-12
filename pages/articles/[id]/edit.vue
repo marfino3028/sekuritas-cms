@@ -232,19 +232,8 @@ async function fetchArticle() {
       is_published: !!a.is_published,
       published_at: toDateTimeLocal(a.published_at)
     })
-  } catch {
-    Object.assign(form, {
-      title: 'Prospek Pasar Saham Indonesia 2026',
-      slug: 'prospek-pasar-saham-indonesia-2026',
-      category: 'Analisa Pasar',
-      excerpt: 'Tinjauan menyeluruh atas peluang dan risiko pasar saham domestik di tahun mendatang.',
-      content: 'Pasar saham Indonesia diperkirakan menunjukkan pertumbuhan yang sehat...',
-      image_url: '',
-      author: 'Tim Riset Sekuritas',
-      source: 'Internal',
-      is_published: true,
-      published_at: toDateTimeLocal('2026-01-15T09:00:00')
-    })
+  } catch (e: any) {
+    errorMessage.value = pesanGalat(e, 'Artikel belum bisa dimuat. Jangan simpan sebelum isinya tampil.')
   } finally {
     loadingData.value = false
   }

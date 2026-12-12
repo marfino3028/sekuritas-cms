@@ -12,6 +12,7 @@ export default defineNuxtConfig({
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        { name: 'robots', content: 'noindex, nofollow' },
         { name: 'description', content: 'HamzTech Reksa Dana (Demo) — CMS Admin Panel platform reksa dana' }
       ],
       link: [

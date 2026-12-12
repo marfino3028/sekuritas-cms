@@ -1,5 +1,6 @@
 <template>
   <div class="space-y-5">
+    <p v-if="galat" role="alert" class="p-3 rounded-lg text-sm bg-red-50 text-red-700">{{ galat }}</p>
     <!-- Header -->
     <div class="flex items-center justify-between">
       <div>
@@ -224,6 +225,7 @@ const authStore = useAuthStore()
 const route = useRoute()
 
 const loading = ref(true)
+const galat = ref('')
 const actionLoading = ref(false)
 const kycList = ref<any[]>([])
 const searchQuery = ref('')
@@ -301,8 +303,8 @@ async function quickApprove(item: any) {
       headers: { Authorization: `Bearer ${authStore.token}` }
     })
     item.status = 'approved'
-  } catch {
-    alert('Gagal mengapprove KYC. Silakan coba lagi.')
+  } catch (e: any) {
+    alert(pesanGalat(e, 'KYC belum bisa disetujui. Coba lagi.'))
   }
 }
 
@@ -320,8 +322,8 @@ async function confirmReject() {
     })
     selectedKyc.value.status = 'rejected'
     showRejectModal.value = false
-  } catch {
-    alert('Gagal menolak KYC. Silakan coba lagi.')
+  } catch (e: any) {
+    alert(pesanGalat(e, 'KYC belum bisa ditolak. Coba lagi.'))
   } finally {
     actionLoading.value = false
   }
@@ -329,6 +331,7 @@ async function confirmReject() {
 
 async function fetchKyc() {
   loading.value = true
+  galat.value = ''
   const headers = { Authorization: `Bearer ${authStore.token}` }
   const params = new URLSearchParams({
     page: String(pagination.value.page),
@@ -353,16 +356,11 @@ async function fetchKyc() {
       pagination.value.total = data.meta?.total ?? data.total ?? 0
       pagination.value.totalPages = data.meta?.last_page ?? data.last_page ?? 1
     }
-  } catch {
-    kycList.value = [
-      { id: 1, name: 'Budi Santoso', email: 'budi@email.com', nik: '3171012345678901', status: 'pending', submitted_at: '2025-01-15T10:30:00Z' },
-      { id: 2, name: 'Siti Rahayu', email: 'siti@email.com', nik: '3275019876543210', status: 'approved', submitted_at: '2025-01-14T14:20:00Z' },
-      { id: 3, name: 'Ahmad Fauzi', email: 'ahmad@email.com', nik: '3374021234567890', status: 'pending', submitted_at: '2025-01-14T09:15:00Z' },
-      { id: 4, name: 'Dewi Lestari', email: 'dewi@email.com', nik: '3473039876543211', status: 'rejected', submitted_at: '2025-01-13T16:45:00Z' },
-      { id: 5, name: 'Rudi Hermawan', email: 'rudi@email.com', nik: '3572051234567891', status: 'pending', submitted_at: '2025-01-13T11:00:00Z' }
-    ]
-    pagination.value.total = 5
+  } catch (e: any) {
+    kycList.value = []
+    pagination.value.total = 0
     pagination.value.totalPages = 1
+    galat.value = pesanGalat(e, 'Daftar KYC belum bisa dimuat.')
   } finally {
     loading.value = false
   }
