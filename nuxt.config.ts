@@ -8,10 +8,11 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: 'LiF Manajemen Investasi — CMS Admin',
+      title: 'CMS demo LiF, dibuat HamzTech',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        { name: 'robots', content: 'noindex, nofollow' },
         { name: 'description', content: 'LiF Manajemen Investasi — CMS Admin Panel platform reksa dana' }
       ],
       link: [
