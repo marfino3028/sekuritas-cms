@@ -38,7 +38,7 @@
 
     <div v-else-if="galat" class="bg-white rounded-xl border border-gray-100 p-8 text-center">
       <p class="text-sm text-gray-700">{{ galat }}</p>
-      <button class="mt-4 px-4 py-2 rounded-lg text-sm font-semibold text-white" style="background: #1D5191" @click="fetchKyc">Coba lagi</button>
+      <button class="mt-4 px-4 py-2 rounded-lg text-sm font-semibold text-white" style="background: #1673FF" @click="fetchKyc">Coba lagi</button>
     </div>
 
     <div v-else-if="kyc" class="grid grid-cols-1 xl:grid-cols-3 gap-5">
