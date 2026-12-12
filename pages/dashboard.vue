@@ -18,8 +18,6 @@
         :value="stats.totalUsers"
         :loading="loadingStats"
         color="blue"
-        trend="+12% bulan ini"
-        trend-up
       >
         <template #icon>
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -48,8 +46,6 @@
         :value="stats.activeInvestors"
         :loading="loadingStats"
         color="teal"
-        trend="+5% bulan ini"
-        trend-up
       >
         <template #icon>
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -63,8 +59,6 @@
         :value="formatAUM(stats.totalAum)"
         :loading="loadingStats"
         color="purple"
-        trend="+8.3% bulan ini"
-        trend-up
       >
         <template #icon>
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
